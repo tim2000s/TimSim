@@ -880,6 +880,8 @@ def simulate(name, days=28, seed=0, layers=DEFAULT_LAYERS,
     # of seven terminations were hyperglycaemic.
     from ..analysis.cohort import classify_termination
     result.termination = classify_termination(result)
+    from .. import runlog
+    runlog.record(result)
     return result
 
 
