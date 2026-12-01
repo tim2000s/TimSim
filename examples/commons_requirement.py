@@ -21,15 +21,23 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 
-import glob
 import json
+
 import numpy as np
 
-from examples.commons_cohort import ROOT, WINDOW_DAYS, MIN_COVERAGE, EXPECTED
-from examples.commons_cohort import user_series, window
-from examples.real_meals import basal_schedule, temp_basals, treatments, BOLUS_FLOOR_U
+from examples.commons_cohort import (
+    EXPECTED,
+    MIN_COVERAGE,
+    ROOT,
+    WINDOW_DAYS,
+    user_series,
+    window,
+)
+from examples.real_meals import BOLUS_FLOOR_U, basal_schedule, temp_basals, treatments
 
 OUT = os.path.join(MEASUREMENTS, "commons_requirement.json")
 
@@ -86,7 +94,7 @@ def one(user_dir):
 
 
 def main():
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     rows = []
     for i, d in enumerate(users, 1):
         try:

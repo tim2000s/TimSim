@@ -35,6 +35,9 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
+
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 
 from timsim import provenance, seeds
@@ -101,9 +104,8 @@ def one(job):
 
 def real_side():
     """The same statistics on the Commons users, over the window every other figure uses."""
-    import glob
-    from examples.commons_cohort import ROOT, user_series, window, MIN_COVERAGE
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    from examples.commons_cohort import MIN_COVERAGE, ROOT, user_series, window
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     rows, skipped = [], {"no_cgm": 0, "short_record": 0, "sparse_window": 0}
     for d in users:
         a = user_series(d)

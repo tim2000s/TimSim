@@ -90,7 +90,6 @@ measured.
     python examples/night_target.py
 """
 import argparse
-import glob
 import json
 import multiprocessing as mp
 import os
@@ -101,6 +100,9 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
+
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 
 from timsim import provenance, seeds
@@ -119,10 +121,10 @@ PREVIOUS_ARM = {"band": "shipped", "band_night": "night_resistant"}
 def target_widths():
     """The target range of each user's latest Nightscout profile, in mg/dL."""
     per = {}
-    for f in sorted(glob.glob(os.path.join(NS, "*", "direct-sharing-31", "*profile*.json*"))):
+    for f in sorted(commons_raw.glob(os.path.join(NS, "*", "direct-sharing-31", "*profile*.json*"))):
         user = os.path.relpath(f, NS).split(os.sep)[0]
         try:
-            d = json.load(open(f))
+            d = json.load(commons_raw.open(f))
         except (ValueError, OSError):
             continue
         d = d if isinstance(d, list) else [d]
@@ -149,7 +151,7 @@ def job(args):
     name, arm, seed, days = args
     from examples import night_sensitivity as ns
     from timsim.patient import varying
-    from timsim.simulation.run import simulate, DEFAULT_LAYERS
+    from timsim.simulation.run import DEFAULT_LAYERS, simulate
     from timsim.therapy import titrate
     opts = dict(ARMS[arm])
     restore = ns.night_si(opts.pop("night_si")) if "night_si" in opts else None

@@ -20,7 +20,6 @@ clock is evidence about when people eat, not about that trial's participants spe
     python examples/intake_clock.py
 """
 import datetime as dt
-import glob
 import json
 import os
 import sys
@@ -30,7 +29,10 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
+
 
 from examples.commons_cohort import ROOT
 from timsim import provenance
@@ -46,10 +48,10 @@ GRAMS_LO, GRAMS_HI = 2.0, 250.0
 
 def user_timezone(user_dir):
     """The user's IANA timezone from any profile file, or None."""
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*profile*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*profile*.json"),
                                  recursive=True)):
         try:
-            data = json.load(open(path))
+            data = json.load(commons_raw.open(path))
         except Exception:
             continue
 
@@ -82,10 +84,10 @@ def carb_entries(user_dir, tz):
     treatments file. Identity here is the timestamp and the grams together.
     """
     seen, out = set(), []
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*treatments*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*treatments*.json"),
                                  recursive=True)):
         try:
-            data = json.load(open(path))
+            data = json.load(commons_raw.open(path))
         except Exception:
             continue
         for t in data:
@@ -130,8 +132,8 @@ def template_by_hour():
 
 def main():
     users = []
-    for d in sorted(glob.glob(os.path.join(ROOT, "*"))):
-        if not os.path.isdir(d):
+    for d in sorted(commons_raw.glob(os.path.join(ROOT, "*"))):
+        if not commons_raw.isdir(d):
             continue
         tz = user_timezone(d)
         if tz is None:

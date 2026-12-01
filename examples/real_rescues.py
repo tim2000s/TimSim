@@ -27,7 +27,6 @@ crossing below 70 mg/dL is treated when any carbohydrate entry falls inside the 
 """
 import argparse
 import concurrent.futures as futures
-import glob
 import json
 import os
 import re
@@ -37,6 +36,9 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
+
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 
 from timsim import provenance
@@ -72,7 +74,7 @@ def carb_entries(path):
     nothing at all, where this returns everything before the truncation.
     """
     out, date, carbs = [], None, None
-    with open(path, "rb") as fh:
+    with commons_raw.open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             for m in _CARB.finditer(chunk):
                 key, val = m.group(1), float(m.group(2))
@@ -122,7 +124,7 @@ def one(job):
     The window keeps every Commons figure here on one basis; the whole record is the larger
     sample and the fairer test of a dependence measured across thousands of entries.
     """
-    from examples.commons_cohort import user_series, window, MIN_COVERAGE
+    from examples.commons_cohort import MIN_COVERAGE, user_series, window
     user_dir, whole = job
     name = os.path.basename(user_dir)
     a = user_series(user_dir)
@@ -137,7 +139,7 @@ def one(job):
         if cov < MIN_COVERAGE:
             return {"user": name, "skipped": "sparse_window"}
 
-    paths = glob.glob(os.path.join(user_dir, "**", "*treatments*.json"), recursive=True)
+    paths = commons_raw.glob(os.path.join(user_dir, "**", "*treatments*.json"), recursive=True)
     if not paths:
         return {"user": name, "skipped": "no_treatments"}
     rows = [carb_entries(p) for p in paths]
@@ -239,7 +241,7 @@ def main():
     a = ap.parse_args()
 
     from examples.commons_cohort import ROOT
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     print(f"{len(users)} user directories, {a.workers} workers, "
           f"{'whole record' if a.whole else '28-day window'}", flush=True)
 

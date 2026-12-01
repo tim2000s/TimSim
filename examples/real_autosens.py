@@ -91,7 +91,6 @@ than their insulin predicts. The cause of that is not measured here.
 
     python examples/real_autosens.py
 """
-import glob
 import json
 import multiprocessing as mp
 import os
@@ -104,6 +103,9 @@ import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
+
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 
 from timsim import provenance
@@ -145,7 +147,7 @@ def documents(path, needle):
     and only documents containing the needle are decoded at all.
     """
     buf = ""
-    with open(path, "r", encoding="utf-8", errors="replace") as fh:
+    with commons_raw.open(path, "r", encoding="utf-8", errors="replace") as fh:
         while True:
             chunk = fh.read(1 << 22)
             buf += chunk
@@ -173,7 +175,7 @@ def documents(path, needle):
 def ratios_for(user_dir):
     """(epoch_ms, ratio) for every oref cycle in one user's devicestatus, one per cycle."""
     got = {}
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*devicestatus*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*devicestatus*.json"),
                                  recursive=True)):
         try:
             for doc in documents(path, '"sensitivityRatio"'):
@@ -202,9 +204,9 @@ def ratios_for(user_dir):
 def temp_targets(user_dir):
     """Temporary target intervals as (start_ms, end_ms), with cancellations applied."""
     events = []
-    for path in glob.glob(os.path.join(user_dir, "**", "*treatments*.json"), recursive=True):
+    for path in commons_raw.glob(os.path.join(user_dir, "**", "*treatments*.json"), recursive=True):
         try:
-            with open(path, "r", encoding="utf-8", errors="replace") as fh:
+            with commons_raw.open(path, "r", encoding="utf-8", errors="replace") as fh:
                 text = fh.read()
         except OSError:
             continue
@@ -294,7 +296,7 @@ STATS = ("resistant_pct", "sensitive_pct", "at_one_pct", "p10", "p50", "p90",
 
 
 def main():
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     print(f"{len(users)} user directories, {WORKERS} workers", flush=True)
     t0 = time.time()
     with mp.Pool(WORKERS) as pool:

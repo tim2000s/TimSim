@@ -15,10 +15,13 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
+
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 import json
 import re
-import glob
+
 import numpy as np
 
 ROOT = os.path.expanduser("~/oref-investigations/240 NS samples")
@@ -36,7 +39,7 @@ def readings(path):
     """(epoch_ms, sgv) pairs from a Nightscout entries export, streamed."""
     out = []
     carry = b""
-    with open(path, "rb") as fh:
+    with commons_raw.open(path, "rb") as fh:
         while True:
             chunk = fh.read(1 << 22)
             if not chunk:
@@ -70,7 +73,7 @@ def readings(path):
 def user_series(user_dir):
     """One user's deduplicated glucose series, ascending, as (minutes, sgv)."""
     pairs = []
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*entries*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*entries*.json"),
                                  recursive=True)):
         try:
             pairs += readings(path)
@@ -119,7 +122,7 @@ def outcomes(sel):
 
 
 def main(mode="middle"):
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     print(f"{len(users)} user directories in the export")
     rows, skipped = [], {"no_cgm": 0, "short_record": 0, "sparse_window": 0}
     for i, d in enumerate(users, 1):

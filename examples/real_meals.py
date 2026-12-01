@@ -20,12 +20,14 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
+import commons_raw  # the Commons release files, read from the database
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 import json
-import glob
+
 import numpy as np
 
-from examples.commons_cohort import ROOT, user_series   # the validated entries parser
+from examples.commons_cohort import ROOT, user_series  # the validated entries parser
 
 OUT = os.path.join(MEASUREMENTS, "real_meals_dia.json")
 
@@ -38,10 +40,10 @@ BOLUS_FLOOR_U = 0.1                                   # below this is not a meal
 def basal_schedule(user_dir):
     """The user's scheduled basal as 24 hourly rates in U/h, or None."""
     best = None
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*profile*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*profile*.json"),
                                  recursive=True)):
         try:
-            data = json.load(open(path))
+            data = json.load(commons_raw.open(path))
         except Exception:
             continue
         for rec in (data if isinstance(data, list) else [data]):
@@ -89,10 +91,10 @@ def temp_basals(user_dir, rates=None):
     effect of guessing wrong is to end a temporary basal that was still running.
     """
     out = []
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*treatments*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*treatments*.json"),
                                  recursive=True)):
         try:
-            data = json.load(open(path))
+            data = json.load(commons_raw.open(path))
         except Exception:
             continue
         for t in data:
@@ -148,10 +150,10 @@ def delivered_vs_scheduled(t0, minutes, rates, temps):
 def treatments(user_dir):
     """(minute, carbs, bolus_units) for a user, ascending."""
     rows = []
-    for path in sorted(glob.glob(os.path.join(user_dir, "**", "*treatments*.json"),
+    for path in sorted(commons_raw.glob(os.path.join(user_dir, "**", "*treatments*.json"),
                                  recursive=True)):
         try:
-            data = json.load(open(path))
+            data = json.load(commons_raw.open(path))
         except Exception:
             continue
         for t in data:
@@ -227,7 +229,7 @@ def meals_for(user_dir):
 
 
 def main():
-    users = sorted(d for d in glob.glob(os.path.join(ROOT, "*")) if os.path.isdir(d))
+    users = sorted(d for d in commons_raw.glob(os.path.join(ROOT, "*")) if commons_raw.isdir(d))
     rows, n_users = [], 0
     for i, d in enumerate(users, 1):
         try:
