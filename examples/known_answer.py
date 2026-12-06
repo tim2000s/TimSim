@@ -78,13 +78,13 @@ def tir(g):
 
 def job(args):
     name, driver, days = args
-    from timsim.simulation.run import simulate, DEFAULT_LAYERS
+    from timsim.simulation.run import DEFAULT_LAYERS, simulate
     from timsim.therapy import titrate
     try:
         prof = titrate.profile_for(name)
         r = simulate(name, days=days, seed=seeds.BENCH, layers=DEFAULT_LAYERS,
                      controller=driver, profile=prof)
-    except Exception as e:  # recorded and refused in main, as capability_table does
+    except Exception as e:  # noqa: BLE001  any failure is recorded and refused in main
         return name, driver, {"name": name, "arm": driver, "completed": False,
                               "error": f"{type(e).__name__}: {e}"[:200]}
     return name, driver, {"name": name, "arm": driver, "completed": bool(r.completed),
@@ -190,11 +190,12 @@ def main():
     print(f"simulated minus real {verdict['simulated_minus_real']:+.1f} "
           f"[{gap_ci[0]:+.1f}, {gap_ci[1]:+.1f}]: "
           f"{'reproduced' if verdict['reproduced'] else 'not reproduced'}")
-    json.dump({"provenance": provenance.stamp(), "days": a.days, "seed": seeds.BENCH,
-               "min_completing": a.min_completing,
-               "arms": list(ARMS), "real": real, "simulated": sim, "verdict": verdict,
-               "per_run": [{"subject": n, "driver": d, **o} for (n, d), o in sorted(got.items())]},
-              open(OUT, "w"), indent=1)
+    with open(OUT, "w") as fh:
+        json.dump({"provenance": provenance.stamp(), "days": a.days, "seed": seeds.BENCH,
+                   "min_completing": a.min_completing,
+                   "arms": list(ARMS), "real": real, "simulated": sim, "verdict": verdict,
+                   "per_run": [{"subject": n, "driver": d, **o} for (n, d), o in sorted(got.items())]},
+                  fh, indent=1)
     print(f"wrote {OUT}")
 
 
