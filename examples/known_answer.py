@@ -48,6 +48,16 @@ simulated difference towards zero, against the registered direction; termination
 by arm and direction. The run refuses to write when fewer than 30 subjects complete both arms,
 when any run raised, or when the two arms agree on every subject.
 
+Result, 6 December 2026 (commit 6c225ac, `docs/measurements/known_answer.json`). The real side
+reads 79.4 against 62.3 per cent, +17.1 points [+8.6, +26.7], on 36 closed-loop and 20 pump
+adults. Thirty-five of the forty simulated subjects completed both arms: the stand-in reads 82.2
+and open-loop therapy 60.8, +21.4 [+16.7, +25.3] as a difference of medians and +21.1 [+19.4,
++25.2] paired. Simulated minus real is +4.3 [-6.6, +13.7], which covers zero, so the effect is
+reproduced by the registered rule. The sign is as registered and the simulated effect is the
+larger, as registered, by less than this design can resolve. Five runs ended early: four
+open-loop runs on hyperglycaemia and one of each arm on hypoglycaemia, and the four bias the
+simulated difference towards zero.
+
     python examples/known_answer.py
 """
 import argparse

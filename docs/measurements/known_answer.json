@@ -1,0 +1,962 @@
+{
+ "provenance": {
+  "population": "704cfac086df54ba",
+  "settings": "0df43fd250fadd47",
+  "commit": "6c225ac3610abbc31f5b2d040deabf33bd047527",
+  "dirty": false,
+  "host": "Tims-Mac-mini.local",
+  "python": "3.14.7",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "when": "2026-12-06T23:45:31+00:00",
+  "simglucose": "0.2.11",
+  "hovorka_population": "ad9c7d606711a7f2",
+  "hovorka_settings": "8ff58e70ab3deae1"
+ },
+ "days": 28,
+ "seed": 101,
+ "min_completing": 30,
+ "arms": [
+  "control-iq",
+  "basal-bolus"
+ ],
+ "real": {
+  "source": "clarity",
+  "split_fingerprint": "b83cfe2addb9dc47",
+  "filter": "calibration half, age 18 and over, after randomisation, 7 days minimum",
+  "closed_loop": {
+   "n": 36,
+   "median": 79.40580037094787
+  },
+  "pump": {
+   "n": 20,
+   "median": 62.30370762077526
+  },
+  "difference": 17.10209275017261,
+  "ci95": [
+   8.618431034256476,
+   26.66473897517718
+  ],
+  "mann_whitney_p": 8.410616994746529e-06
+ },
+ "simulated": {
+  "subjects": 40,
+  "completing_both": 35,
+  "arm_median_tir": {
+   "control-iq": 82.21726190476191,
+   "basal-bolus": 60.776289682539684
+  },
+  "difference": 21.44097222222223,
+  "ci95": [
+   16.691468253968253,
+   25.334821428571423
+  ],
+  "paired_median": 21.14335317460317,
+  "paired_ci95": [
+   19.407242063492063,
+   25.235615079365083
+  ],
+  "terminations": {
+   "control-iq": {
+    "hypoglycaemic": 1
+   },
+   "basal-bolus": {
+    "hyperglycaemic": 4,
+    "hypoglycaemic": 1
+   }
+  }
+ },
+ "verdict": {
+  "simulated_minus_real": 4.338879472049619,
+  "simulated_minus_real_ci95": [
+   -6.647644661493423,
+   13.704170066055964
+  ],
+  "reproduced": true
+ },
+ "per_run": [
+  {
+   "subject": "adult#001",
+   "driver": "basal-bolus",
+   "name": "adult#001",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 58.84176587301587,
+   "days": 28
+  },
+  {
+   "subject": "adult#001",
+   "driver": "control-iq",
+   "name": "adult#001",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 82.6016865079365,
+   "days": 28
+  },
+  {
+   "subject": "adult#002",
+   "driver": "basal-bolus",
+   "name": "adult#002",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 62.22718253968254,
+   "days": 28
+  },
+  {
+   "subject": "adult#002",
+   "driver": "control-iq",
+   "name": "adult#002",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 87.46279761904762,
+   "days": 28
+  },
+  {
+   "subject": "adult#003",
+   "driver": "basal-bolus",
+   "name": "adult#003",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 48.89632936507937,
+   "days": 28
+  },
+  {
+   "subject": "adult#003",
+   "driver": "control-iq",
+   "name": "adult#003",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 78.1001984126984,
+   "days": 28
+  },
+  {
+   "subject": "adult#004",
+   "driver": "basal-bolus",
+   "name": "adult#004",
+   "arm": "basal-bolus",
+   "completed": false,
+   "termination": {
+    "direction": "hyperglycaemic",
+    "reason": "glucose left the model's range from above",
+    "day_ended": 17.87,
+    "final_bg": 597.4,
+    "lowest_bg": 66.2,
+    "highest_bg": 597.4,
+    "insulin_last_hour_u": 1.0,
+    "insulin_last_six_hours_u": 13.15,
+    "site_failures": 10,
+    "site_units_lost": 60.4,
+    "site_failed_hours": 82.5,
+    "site_failing_at_end": false,
+    "rescues_last_six_hours": 0
+   },
+   "tir": 42.92654488923436,
+   "days": 28
+  },
+  {
+   "subject": "adult#004",
+   "driver": "control-iq",
+   "name": "adult#004",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 75.5704365079365,
+   "days": 28
+  },
+  {
+   "subject": "adult#005",
+   "driver": "basal-bolus",
+   "name": "adult#005",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 60.09424603174603,
+   "days": 28
+  },
+  {
+   "subject": "adult#005",
+   "driver": "control-iq",
+   "name": "adult#005",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 79.52628968253968,
+   "days": 28
+  },
+  {
+   "subject": "adult#006",
+   "driver": "basal-bolus",
+   "name": "adult#006",
+   "arm": "basal-bolus",
+   "completed": false,
+   "termination": {
+    "direction": "hyperglycaemic",
+    "reason": "glucose left the model's range from above",
+    "day_ended": 6.91,
+    "final_bg": 597.3,
+    "lowest_bg": 60.6,
+    "highest_bg": 597.3,
+    "insulin_last_hour_u": 1.55,
+    "insulin_last_six_hours_u": 9.3,
+    "site_failures": 2,
+    "site_units_lost": 20.5,
+    "site_failed_hours": 14.8,
+    "site_failing_at_end": false,
+    "rescues_last_six_hours": 2
+   },
+   "tir": 57.98994974874372,
+   "days": 28
+  },
+  {
+   "subject": "adult#006",
+   "driver": "control-iq",
+   "name": "adult#006",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 67.95634920634922,
+   "days": 28
+  },
+  {
+   "subject": "adult#007",
+   "driver": "basal-bolus",
+   "name": "adult#007",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 56.845238095238095,
+   "days": 28
+  },
+  {
+   "subject": "adult#007",
+   "driver": "control-iq",
+   "name": "adult#007",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 83.03571428571429,
+   "days": 28
+  },
+  {
+   "subject": "adult#008",
+   "driver": "basal-bolus",
+   "name": "adult#008",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 52.70337301587301,
+   "days": 28
+  },
+  {
+   "subject": "adult#008",
+   "driver": "control-iq",
+   "name": "adult#008",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 77.5545634920635,
+   "days": 28
+  },
+  {
+   "subject": "adult#009",
+   "driver": "basal-bolus",
+   "name": "adult#009",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 75.50843253968253,
+   "days": 28
+  },
+  {
+   "subject": "adult#009",
+   "driver": "control-iq",
+   "name": "adult#009",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 89.99255952380952,
+   "days": 28
+  },
+  {
+   "subject": "adult#010",
+   "driver": "basal-bolus",
+   "name": "adult#010",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 66.75347222222221,
+   "days": 28
+  },
+  {
+   "subject": "adult#010",
+   "driver": "control-iq",
+   "name": "adult#010",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 90.51339285714286,
+   "days": 28
+  },
+  {
+   "subject": "adult#011",
+   "driver": "basal-bolus",
+   "name": "adult#011",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 53.45982142857143,
+   "days": 28
+  },
+  {
+   "subject": "adult#011",
+   "driver": "control-iq",
+   "name": "adult#011",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 72.8670634920635,
+   "days": 28
+  },
+  {
+   "subject": "adult#012",
+   "driver": "basal-bolus",
+   "name": "adult#012",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 61.582341269841265,
+   "days": 28
+  },
+  {
+   "subject": "adult#012",
+   "driver": "control-iq",
+   "name": "adult#012",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 85.78869047619048,
+   "days": 28
+  },
+  {
+   "subject": "adult#013",
+   "driver": "basal-bolus",
+   "name": "adult#013",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 60.776289682539684,
+   "days": 28
+  },
+  {
+   "subject": "adult#013",
+   "driver": "control-iq",
+   "name": "adult#013",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 81.4608134920635,
+   "days": 28
+  },
+  {
+   "subject": "adult#014",
+   "driver": "basal-bolus",
+   "name": "adult#014",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 62.239583333333336,
+   "days": 28
+  },
+  {
+   "subject": "adult#014",
+   "driver": "control-iq",
+   "name": "adult#014",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 71.1185515873016,
+   "days": 28
+  },
+  {
+   "subject": "adult#015",
+   "driver": "basal-bolus",
+   "name": "adult#015",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 54.73710317460318,
+   "days": 28
+  },
+  {
+   "subject": "adult#015",
+   "driver": "control-iq",
+   "name": "adult#015",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 83.99057539682539,
+   "days": 28
+  },
+  {
+   "subject": "adult#016",
+   "driver": "basal-bolus",
+   "name": "adult#016",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 57.26686507936508,
+   "days": 28
+  },
+  {
+   "subject": "adult#016",
+   "driver": "control-iq",
+   "name": "adult#016",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 82.50248015873017,
+   "days": 28
+  },
+  {
+   "subject": "adult#017",
+   "driver": "basal-bolus",
+   "name": "adult#017",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 68.09275793650794,
+   "days": 28
+  },
+  {
+   "subject": "adult#017",
+   "driver": "control-iq",
+   "name": "adult#017",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.03472222222221,
+   "days": 28
+  },
+  {
+   "subject": "adult#018",
+   "driver": "basal-bolus",
+   "name": "adult#018",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 49.04513888888889,
+   "days": 28
+  },
+  {
+   "subject": "adult#018",
+   "driver": "control-iq",
+   "name": "adult#018",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 69.61805555555556,
+   "days": 28
+  },
+  {
+   "subject": "adult#019",
+   "driver": "basal-bolus",
+   "name": "adult#019",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 64.69494047619048,
+   "days": 28
+  },
+  {
+   "subject": "adult#019",
+   "driver": "control-iq",
+   "name": "adult#019",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 84.99503968253968,
+   "days": 28
+  },
+  {
+   "subject": "adult#020",
+   "driver": "basal-bolus",
+   "name": "adult#020",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 76.20287698412699,
+   "days": 28
+  },
+  {
+   "subject": "adult#020",
+   "driver": "control-iq",
+   "name": "adult#020",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 85.01984126984127,
+   "days": 28
+  },
+  {
+   "subject": "adult#021",
+   "driver": "basal-bolus",
+   "name": "adult#021",
+   "arm": "basal-bolus",
+   "completed": false,
+   "termination": {
+    "direction": "hypoglycaemic",
+    "reason": "glucose left the model's range from below",
+    "day_ended": 19.72,
+    "final_bg": 12.0,
+    "lowest_bg": 12.0,
+    "highest_bg": 400.7,
+    "insulin_last_hour_u": 0.95,
+    "insulin_last_six_hours_u": 13.25,
+    "site_failures": 8,
+    "site_units_lost": 118.4,
+    "site_failed_hours": 93.8,
+    "site_failing_at_end": false,
+    "rescues_last_six_hours": 4
+   },
+   "tir": 56.38316605036098,
+   "days": 28
+  },
+  {
+   "subject": "adult#021",
+   "driver": "control-iq",
+   "name": "adult#021",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 74.45436507936508,
+   "days": 28
+  },
+  {
+   "subject": "adult#022",
+   "driver": "basal-bolus",
+   "name": "adult#022",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 60.280257936507944,
+   "days": 28
+  },
+  {
+   "subject": "adult#022",
+   "driver": "control-iq",
+   "name": "adult#022",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 85.75148809523809,
+   "days": 28
+  },
+  {
+   "subject": "adult#023",
+   "driver": "basal-bolus",
+   "name": "adult#023",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 79.1046626984127,
+   "days": 28
+  },
+  {
+   "subject": "adult#023",
+   "driver": "control-iq",
+   "name": "adult#023",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 86.04910714285714,
+   "days": 28
+  },
+  {
+   "subject": "adult#024",
+   "driver": "basal-bolus",
+   "name": "adult#024",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 46.18055555555556,
+   "days": 28
+  },
+  {
+   "subject": "adult#024",
+   "driver": "control-iq",
+   "name": "adult#024",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.80357142857143,
+   "days": 28
+  },
+  {
+   "subject": "adult#025",
+   "driver": "basal-bolus",
+   "name": "adult#025",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 61.70634920634921,
+   "days": 28
+  },
+  {
+   "subject": "adult#025",
+   "driver": "control-iq",
+   "name": "adult#025",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.39434523809523,
+   "days": 28
+  },
+  {
+   "subject": "adult#027",
+   "driver": "basal-bolus",
+   "name": "adult#027",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 58.91617063492064,
+   "days": 28
+  },
+  {
+   "subject": "adult#027",
+   "driver": "control-iq",
+   "name": "adult#027",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.05952380952381,
+   "days": 28
+  },
+  {
+   "subject": "adult#028",
+   "driver": "basal-bolus",
+   "name": "adult#028",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 38.38045634920635,
+   "days": 28
+  },
+  {
+   "subject": "adult#028",
+   "driver": "control-iq",
+   "name": "adult#028",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 75.35962301587301,
+   "days": 28
+  },
+  {
+   "subject": "adult#029",
+   "driver": "basal-bolus",
+   "name": "adult#029",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 73.05307539682539,
+   "days": 28
+  },
+  {
+   "subject": "adult#029",
+   "driver": "control-iq",
+   "name": "adult#029",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 86.06150793650794,
+   "days": 28
+  },
+  {
+   "subject": "adult#030",
+   "driver": "basal-bolus",
+   "name": "adult#030",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 79.04265873015873,
+   "days": 28
+  },
+  {
+   "subject": "adult#030",
+   "driver": "control-iq",
+   "name": "adult#030",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 82.21726190476191,
+   "days": 28
+  },
+  {
+   "subject": "adult#031",
+   "driver": "basal-bolus",
+   "name": "adult#031",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 50.806051587301596,
+   "days": 28
+  },
+  {
+   "subject": "adult#031",
+   "driver": "control-iq",
+   "name": "adult#031",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.76636904761905,
+   "days": 28
+  },
+  {
+   "subject": "adult#032",
+   "driver": "basal-bolus",
+   "name": "adult#032",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 72.06101190476191,
+   "days": 28
+  },
+  {
+   "subject": "adult#032",
+   "driver": "control-iq",
+   "name": "adult#032",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 83.13492063492063,
+   "days": 28
+  },
+  {
+   "subject": "adult#033",
+   "driver": "basal-bolus",
+   "name": "adult#033",
+   "arm": "basal-bolus",
+   "completed": false,
+   "termination": {
+    "direction": "hyperglycaemic",
+    "reason": "glucose left the model's range from above, with the infusion site not absorbing at the time",
+    "day_ended": 13.31,
+    "final_bg": 594.5,
+    "lowest_bg": 41.8,
+    "highest_bg": 594.5,
+    "insulin_last_hour_u": 1.1,
+    "insulin_last_six_hours_u": 6.6,
+    "site_failures": 3,
+    "site_units_lost": 19.3,
+    "site_failed_hours": 23.1,
+    "site_failing_at_end": true,
+    "rescues_last_six_hours": 0
+   },
+   "tir": 57.213670753978604,
+   "days": 28
+  },
+  {
+   "subject": "adult#033",
+   "driver": "control-iq",
+   "name": "adult#033",
+   "arm": "control-iq",
+   "completed": false,
+   "termination": {
+    "direction": "hypoglycaemic",
+    "reason": "glucose left the model's range from below",
+    "day_ended": 13.85,
+    "final_bg": 10.7,
+    "lowest_bg": 10.7,
+    "highest_bg": 441.4,
+    "insulin_last_hour_u": 0.99,
+    "insulin_last_six_hours_u": 13.1,
+    "site_failures": 3,
+    "site_units_lost": 48.7,
+    "site_failed_hours": 50.6,
+    "site_failing_at_end": false,
+    "rescues_last_six_hours": 4
+   },
+   "tir": 79.32330827067669,
+   "days": 28
+  },
+  {
+   "subject": "adult#034",
+   "driver": "basal-bolus",
+   "name": "adult#034",
+   "arm": "basal-bolus",
+   "completed": false,
+   "termination": {
+    "direction": "hyperglycaemic",
+    "reason": "glucose left the model's range from above",
+    "day_ended": 21.71,
+    "final_bg": 599.7,
+    "lowest_bg": 25.1,
+    "highest_bg": 599.7,
+    "insulin_last_hour_u": 1.05,
+    "insulin_last_six_hours_u": 6.3,
+    "site_failures": 8,
+    "site_units_lost": 51.3,
+    "site_failed_hours": 56.4,
+    "site_failing_at_end": false,
+    "rescues_last_six_hours": 0
+   },
+   "tir": 40.962891874600125,
+   "days": 28
+  },
+  {
+   "subject": "adult#034",
+   "driver": "control-iq",
+   "name": "adult#034",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 60.88789682539682,
+   "days": 28
+  },
+  {
+   "subject": "adult#035",
+   "driver": "basal-bolus",
+   "name": "adult#035",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 48.49950396825397,
+   "days": 28
+  },
+  {
+   "subject": "adult#035",
+   "driver": "control-iq",
+   "name": "adult#035",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 81.38640873015873,
+   "days": 28
+  },
+  {
+   "subject": "adult#036",
+   "driver": "basal-bolus",
+   "name": "adult#036",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 50.074404761904766,
+   "days": 28
+  },
+  {
+   "subject": "adult#036",
+   "driver": "control-iq",
+   "name": "adult#036",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 76.32688492063492,
+   "days": 28
+  },
+  {
+   "subject": "adult#037",
+   "driver": "basal-bolus",
+   "name": "adult#037",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 70.79613095238095,
+   "days": 28
+  },
+  {
+   "subject": "adult#037",
+   "driver": "control-iq",
+   "name": "adult#037",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 80.18353174603175,
+   "days": 28
+  },
+  {
+   "subject": "adult#038",
+   "driver": "basal-bolus",
+   "name": "adult#038",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 46.60218253968254,
+   "days": 28
+  },
+  {
+   "subject": "adult#038",
+   "driver": "control-iq",
+   "name": "adult#038",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 74.81398809523809,
+   "days": 28
+  },
+  {
+   "subject": "adult#039",
+   "driver": "basal-bolus",
+   "name": "adult#039",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 70.21329365079364,
+   "days": 28
+  },
+  {
+   "subject": "adult#039",
+   "driver": "control-iq",
+   "name": "adult#039",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 86.9295634920635,
+   "days": 28
+  },
+  {
+   "subject": "adult#040",
+   "driver": "basal-bolus",
+   "name": "adult#040",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 65.6498015873016,
+   "days": 28
+  },
+  {
+   "subject": "adult#040",
+   "driver": "control-iq",
+   "name": "adult#040",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 88.72767857142857,
+   "days": 28
+  },
+  {
+   "subject": "adult#041",
+   "driver": "basal-bolus",
+   "name": "adult#041",
+   "arm": "basal-bolus",
+   "completed": true,
+   "termination": null,
+   "tir": 68.83680555555556,
+   "days": 28
+  },
+  {
+   "subject": "adult#041",
+   "driver": "control-iq",
+   "name": "adult#041",
+   "arm": "control-iq",
+   "completed": true,
+   "termination": null,
+   "tir": 89.13690476190477,
+   "days": 28
+  }
+ ]
+}

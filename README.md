@@ -303,11 +303,12 @@ points (`docs/measurements/driver_ranking.json`, 6 September 2026). A projection
 twenty-subject design gave a narrower figure, so the floor is read at the size it was measured
 at.
 
-Closing the loop was checked against the DCLP3 trial, which randomised that comparison in 168
-people over 26 weeks, and on 8 August 2026 the simulated effect agreed with the trial's within
-its interval (`docs/VALIDATION.md`, level 4). That run predates the regenerated population and
-the rebuilt measurements, and its output is not on disk, so its figures are not quoted here until
-it has been rerun on current code.
+Closing the loop, with the Control-IQ stand-in against open-loop therapy on the 35 of forty
+titrated adults completing both arms over 28 days, moves time in range by +21.4 points [+16.7, +25.3]. The DCLP3 trial randomised that
+comparison in 168 people over 26 weeks, and on the adults of its calibration half, after
+randomisation, the difference is +17.1 points [+8.6, +26.7]. Simulated minus real is +4.3
+[-6.6, +13.7], so the effect is reproduced, by a design that could not tell an excess smaller than
+about ten points from agreement (`docs/measurements/known_answer.json`, 6 December 2026).
 
 The graded structure has already paid for itself. It caught two defects that no amount of
 distributional comparison would have found. Subjects were being dosed on somebody else's

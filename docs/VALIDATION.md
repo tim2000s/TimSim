@@ -195,24 +195,35 @@ Does it reproduce a result established elsewhere?
 The best-established intervention in this field is closing the loop, and it no longer has
 to be taken from the literature. DCLP3 randomised it: 168 participants, 26 weeks, free
 living, closed loop against sensor-augmented pump. Measured on the calibration half of that
-trial, the difference is +13.9 percentage points of time in range, p = 6e-05. The trial's
-own headline figures give about eleven points.
+trial, all ages and every reading in the Clarity export including the run-in, the difference
+is +13.9 percentage points of time in range, p = 6e-05; restricted to adults and to readings
+after randomisation, as the comparison below requires, it is +17.1. The trial's own headline
+figures give about eleven points.
 
-So the simulator is asked the same question: the same subjects, the same seed, the loop
-layer on and off. Measured on 20 adults over 14 days, paired:
+So the simulator is asked the same question. The figure first recorded here, +12.9 points
+[+8.2, +15.4] on 20 adults over 14 days, was measured on 8 August 2026 by switching a `loop`
+layer that no longer exists, before the defence gain refit and the reseeding, and is withdrawn.
+`examples/known_answer.py` remeasures it with the controller pair and the comparison registered
+before the run: the Control-IQ stand-in against open-loop basal-bolus therapy on the forty
+titrated adults of the panel over 28 days, against the calibration half of DCLP3 restricted to
+adults and to readings after randomisation, from the Clarity export because the pump arm
+recorded no glucose of its own. Both sides are differences of arm medians, as the trial's
+between-subject design requires:
 
-    TimSim              +12.9 pp  [+8.2, +15.4]
-    DCLP3, randomised   +13.9 pp
-    trial headline      +11 pp
+    DCLP3 adults, calibration half     +17.1 pp  [+8.6, +26.7]   36 against 20
+    TimSim, 35 of 40 completing both   +21.4 pp  [+16.7, +25.3]
+    simulated minus real                +4.3 pp  [-6.6, +13.7]
 
-The interval covers both real figures. This is the strongest single result in the package,
-because it is a randomised effect the simulator was never fitted to, measured on data that
-postdates every parameter in it.
+The difference covers zero, so the effect is reproduced (`docs/measurements/known_answer.json`,
+6 December 2026). The simulated effect is the larger, as registered, by less than this design
+resolves: the real interval, about 18 points wide on twenty adult pump participants against
+about 9 for the simulated one, dominates, and only an excess of about ten points could be told
+from agreement. Four open-loop runs ended early on hyperglycaemia, which
+biases the simulated figure towards zero.
 
-Two qualifications. The loop being switched off here is a baseline of this package's own
-construction rather than a real pump-therapy arm, so it bounds gross error rather than
-confirming accuracy. And DCLP3's arms are between-subject where TimSim's are paired, which
-is the more favourable design.
+One qualification. The open-loop arm is a baseline of this package's own construction, a
+person who boluses for the meals they announce and does not correct by hand, rather than a real
+pump-therapy arm, so the check bounds gross error rather than confirming accuracy.
 
 ## Level 5: discriminating power
 
