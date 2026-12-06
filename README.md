@@ -1,7 +1,8 @@
 # TimSim
 
-A person-in-the-loop layer over the UVA/Padova virtual patient, with a virtual population
-of 100 screened subjects in place of the usual 30.
+A person-in-the-loop layer over the UVA/Padova virtual patient, with a generated population of
+screened subjects in place of the usual 30: 100 by default, and 600 for the measurements in
+`docs/`.
 
 ## Why
 
@@ -9,20 +10,22 @@ A physiological simulator describes a body. Compare its output against real cont
 glucose data and most of the differences that survive turn out to have nothing to do with
 the body.
 
-We measured that. Eleven statistics distinguish a real glucose trace from a simulated one,
-computed the same way on both. Against a reference envelope drawn from 192 real closed-loop
-users, the bare subjects match three of the eleven: how wide the glucose distribution is,
-and how fast the curve decorrelates at thirty and sixty minutes. Adding the headline
-refinement of the licensed S2017 model, which is time-varying insulin sensitivity, takes
-that to none of the eleven and kills half the cohort, because a subject whose sensitivity
-moves and who has nobody to eat carbohydrate for them does not survive a month. That is not
-a quirk. simglucose implements S2008, which has no counterregulation at all, so a subject
+We measured that, in July 2026, before this package existed. Eleven statistics that
+distinguish a real glucose trace from a simulated one were computed the same way on
+simglucose's thirty published subjects and on 192 real closed-loop users of four open-source
+systems. Six of the eleven were matched by no class of published subject, one of them the drift
+in sensitivity from week to week, which is zero by construction. A reconstruction of the two
+central refinements of the licensed S2013 model, insulin sensitivity that varies through the day
+and from day to day and a defence of glucose production during lows, matched none of the eleven
+for adults. Those reports came from the fidelity suite this package grew out of, which is kept in a
+private repository. Part of the reason is that simglucose implements S2008, which has no counterregulation at all, so a subject
 going low there is defended by carbohydrate or by nothing. A hepatic defence of glucose
-production is added here, calibrated on a stepped hyperinsulinaemic clamp reproduced in silico
-against published human figures, which recovers three and two subjects of twenty under two
-drivers and raises the lowest glucose reached by 8.07 ± 4.4 mg/dL. The gaps
-that remain are unaffected by changes to the differential equations, because they are not
-properties of the equations:
+production is added here, fitted on a stepped hyperinsulinaemic clamp reproduced in silico across
+300 adults: undefended, the median production at a 55 mg/dL plateau is 0.46 mg/kg/min, with 86 of
+230 adults producing none, and the gain shipped is 0.05
+(`docs/measurements/hypo_defence_gain.json`, 6 September 2026). The gaps that remain are
+unaffected by changes to the differential equations, because they are not properties of the
+equations:
 
 - people eat without telling the algorithm, so real traces carry a fat tail of sharp rises
   that a simulator with announced meals cannot produce
@@ -38,37 +41,40 @@ This package adds those as layers, each of which can be switched on and off inde
 along with a fifth the comparison turned up later: infusion sets that stop absorbing and get
 noticed hours afterwards, which is where most real time above 180 mg/dL comes from.
 
-How well that works is judged two ways, and they disagree. A classifier given 24-hour
+How well that works is judged two ways. A classifier given 24-hour
 windows of this simulator and of the DCLP3 trial's closed-loop participants, holding out
-whole subjects, separates them at 0.739 where a published subject with no layers scores
-0.926 and a null sits near 0.52. On the eleven marginal statistics the same configuration
-scores five of eleven, and a four-layer version without the site layer scores six while
-being easier to tell from real data. The default is the arm that wins the stronger test and
-loses the weaker one. Both numbers, and the argument, are in
-[docs/FIDELITY.md](docs/FIDELITY.md).
+whole subjects, separates them at an area under the curve of 0.770, where published subjects
+with no layers score 0.946, a four-layer version without the site layer scores 0.835, and the
+null's 95th percentile is 0.511 (`docs/arbiter_*.json`, 25 August 2026). On the ten marginal
+statistics of the capability panel, with every layer on, four fall inside the real range
+(`docs/measurements/capability_table.json`, 24 August 2026). The default is the arm the
+classifier finds hardest to tell from real data. The counts of five and six of eleven in
+[docs/FIDELITY.md](docs/FIDELITY.md) were measured at the earlier defence gain of 0.20, and that
+document carries the argument.
 
 ## What it does not do
 
 It will not reproduce a specific person's counterfactual trajectory under a dosing change.
 The statistic that decides this is the spread of where glucose ends up thirty minutes after
 a stuck high, which is where varying insulin efficacy shows up and which is the quantity a
-dosing decision bets on. That spread has moved a long way, from 21.0 mg/dL through 25.5 to
-27.0 against a real 26.5 to 33.5, so it is now inside the range for the first time. It is
-one statistic on ten subjects with a bootstrap interval from 22.0 to 30.7, which is not
-enough to relax the caveat. Treat this as a stress-test simulator rather than a stand-in
-for a trial until that survives the full population and a second seed.
+dosing decision bets on. On the current capability panel that spread is 22.75 mg/dL (10th to 90th
+percentile across 76 runs, 17.9 to 28.2) against a real 26.5 to 33.5, below the real range (`docs/measurements/capability_table.json`, 24 August
+2026). An earlier figure of 27.0, inside the range, was measured on ten subjects before the
+population was regenerated and has not survived. Treat this as a stress-test simulator, not a
+stand-in for a trial.
 
-The 100 subjects are a resampling of a published cohort of thirty. They inherit whatever
+The generated subjects are a resampling of a published cohort of thirty. They inherit whatever
 that cohort fails to represent, and they carry no independent information about human
 variability. What they add is resolution, so that a comparison is less at the mercy of one
 awkward subject.
 
 Two different quantities have both been called the carbohydrate response here, and they point
-opposite ways. Read off the settings, a gram is credited with 4.2 mg/dL in the trial against
-1.9 in the model, because a virtual subject's correction factor is measured from its own
-physiology and comes out well below the 40.0 mg/dL per unit DCLP3 participants ran. Measured
+opposite ways. Read off the settings, the model credits a gram with less than the trial does,
+because a virtual subject's correction factor is measured from its own physiology and comes out
+below the 40.0 mg/dL per unit DCLP3 participants ran. Measured
 as an excursion, by giving a subject one meal on basal alone and running it again eating
-nothing, the model rises 22.2 mg/dL per 10 g against 15.7 to 19.7 per logged 10 g across real
+nothing, the model rises a median 21.5 mg/dL per 10 g at 50 g across 306 subjects
+(`docs/measurements/meal_response.json`, 25 August 2026) against 15.7 to 19.7 per logged 10 g across real
 uncovered meals, and logged grams under-state intake.
 
 So the model's settings credit a gram with less than a real person's settings do, and its body
@@ -253,10 +259,12 @@ it with `python examples/rank_drivers.py --prefix 'hovorka#'`. Two rankings are 
 when they ran on the same simulation and driver code, which `tests/test_body_comparison.py`
 checks.
 
-Ranked on both bodies at the same code, 40 titrated subjects over 28 days, the four drivers agree
-in sign on 17 of 18 paired comparisons. oref0 SMB gives the most time in range on both, and the
-Control-IQ stand-in the most time below 70 mg/dL. The remaining pair, oref0 SMB against the trend
-loop on the low blood glucose index, reverses at the edge of what either design resolves. Sizes
+Ranked on both bodies at the same code, 40 titrated subjects over 28 days, one of 18 paired
+comparisons (six pairs of drivers on three outcomes) reverses by the registered definition, in
+which both intervals exclude zero on opposite sides, and the point estimates agree in sign on 15.
+oref0 SMB gives the most time in range on both, and the Control-IQ stand-in the most time below
+70 mg/dL. The reversing pair, oref0 SMB against the trend loop on the low blood glucose index,
+reverses at the edge of what either design resolves. Sizes
 are not shared: differences in time below 70 mg/dL involving the stand-in are larger on Hovorka,
 mostly because S2008 raises glucose production as glucose falls and Hovorka does not, and the two
 bodies bracket that unmeasured slope from opposite sides. A hypoglycaemia difference in points is
@@ -285,20 +293,21 @@ built on it, in the order it was found, with how it surfaced and what was done. 
 introduced while investigating are logged there the same way as ones that were already
 present.
 
-There are six graded levels of check in [docs/VALIDATION.md](docs/VALIDATION.md), running
+There are seven graded levels of check in [docs/VALIDATION.md](docs/VALIDATION.md), running
 from whether the code does what it claims through to how large a difference it can
 actually resolve. Two of them carry most of the weight for a comparison.
 
-Running the same controller twice gives -0.27 percentage points of time in range
-[-1.65 to +1.72] on twenty subjects over 14 days, so the null comes out null. Measured
-directly on forty subjects over 28 days the same test resolves 2.8 points, wider than a
-projection from the smaller design gives, so the floor is read at the size it was measured
+Running the same controller twice on forty subjects over 28 days gives +0.86 percentage points
+of time in range [-2.49 to +1.90], so the null comes out null, and the same design resolves 2.8
+points (`docs/measurements/driver_ranking.json`, 6 September 2026). A projection from an earlier
+twenty-subject design gave a narrower figure, so the floor is read at the size it was measured
 at.
 
-Closing the loop gives +12.9 points [8.2 to 15.4]. The DCLP3 trial randomised that same
-comparison in 168 people over 26 weeks of free living and measured +13.9 points, with a
-headline figure of about eleven. The simulator's interval covers both, on a trial it was
-never fitted to.
+Closing the loop was checked against the DCLP3 trial, which randomised that comparison in 168
+people over 26 weeks, and on 8 August 2026 the simulated effect agreed with the trial's within
+its interval (`docs/VALIDATION.md`, level 4). That run predates the regenerated population and
+the rebuilt measurements, and its output is not on disk, so its figures are not quoted here until
+it has been rerun on current code.
 
 The graded structure has already paid for itself. It caught two defects that no amount of
 distributional comparison would have found. Subjects were being dosed on somebody else's
