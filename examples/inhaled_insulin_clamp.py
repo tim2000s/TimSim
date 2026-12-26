@@ -1,10 +1,10 @@
 """The time course of an inhaled insulin dose in S2008, measured by euglycaemic clamp.
 
 A bench run of inhaled Technosphere insulin (Afrezza) under a closed loop, reported on
-nightscout/Trio pull request 1919, found the simulated effect of a dose lasting well beyond the
-end of effect a human clamp gives for it. This measures how long the simulated effect lasts and
-which pathway carries the tail. It is the single-dose clamp of `examples/insulin_kinetics.py` with the dose
-delivered through a lung compartment, run on the same subjects four ways: inhaled and
+nightscout/Trio pull request 1919, found the simulated effect of a dose lasting well beyond the end
+of effect a human clamp gives for it. This measures how long the simulated effect lasts and which
+pathway carries the tail. It is the single-dose clamp of `examples/insulin_kinetics.py` with the
+dose delivered through a lung compartment, run on the same subjects four ways: inhaled and
 subcutaneous, each with the liver delay as published and with `ki` multiplied by 11.
 
 The lung compartment is the one Visentin et al. identified on twelve adults with type 1 diabetes
@@ -16,8 +16,8 @@ content, so both routes deliver the same units to plasma and differ in timing al
 The scale of 11 is the smallest at which the liver pathway reproduces the suppression timing of
 Edgerton's clamp (`docs/PADOVA_AUDIT.md` entry 3, gate 1). It is used here as a diagnostic. The
 audit found that no value of `ki` reproduces both that clamp and the meal response the parameter
-was identified on, so the arm shows how much of the tail the pathway carries. It does not stand
-for a corrected model.
+was identified on, so the arm shows how much of the tail the pathway carries. It does not stand for
+a corrected model.
 
 Basal insulin runs throughout, so the infusion records the whole effect of the dose. The human
 clamp this is read against (Grant et al., Clin Pharmacokinet 2022;61(3):413-422) was run without
@@ -26,6 +26,7 @@ basal insulin, and its infusion ends when the effect falls below the basal requi
 No settings are read, so titration does not enter and the subjects are taken in population order.
 
     python examples/inhaled_insulin_clamp.py --subjects 40 --workers 7
+
 """
 import argparse
 import json
@@ -59,9 +60,10 @@ def clamp_dose(job):
     """One subject, one route, one liver delay: the infusion holding the clamp after the dose."""
     name, route, ki_scale = job
     p = V.from_population(name)
+    q = p._params
+    ki_published = float(q["ki"])
     if ki_scale != 1.0:
         p.set_liver_delay(ki_scale)
-    q = p._params
     basal = q.u2ss * q.BW / 6000.0                      # U/min
     target = float(q.Gb)
     integ, lung, baseline, gir = 0.0, 0.0, 0.0, []
@@ -86,7 +88,7 @@ def clamp_dose(job):
     g = np.asarray(gir, float) - baseline
     total = float(g.sum())
     return {"name": name, "route": route, "ki_scale": ki_scale,
-            "ki_per_min": float(q["ki"]), "gir_auc_10h": total,
+            "ki_scale_applied": float(q["ki"]) / ki_published, "gir_auc_10h": total,
             "gir_tmax_min": int(np.argmax(g)),
             "remaining": {str(t): float(g[t:].sum() / total) if total > 0 else float("nan")
                           for t in REMAINING_AT}}
@@ -114,20 +116,16 @@ def main():
     if any(not r["gir_auc_10h"] > 0 for r in rows):
         sys.exit("refusing to write: a clamp recorded no effect above its baseline")
 
-    def cell(route, k):
-        return [r for r in rows if r["route"] == route and r["ki_scale"] == k]
-
-    # The liver delay has to have reached the body: each row reports the `ki` it ran at, read
-    # back from the patient, and the two scales must stand in the ratio that was asked for.
-    for route in ("inhaled", "subcutaneous"):
-        for x, y in zip(cell(route, KI_SCALES[0]), cell(route, KI_SCALES[1])):
-            if abs(y["ki_per_min"] / x["ki_per_min"] - KI_SCALES[1] / KI_SCALES[0]) > 1e-9:
-                sys.exit(f"refusing to write: {x['name']} did not run at the liver delay requested")
+    # The liver delay has to have reached the body: each row reports the scale read back from
+    # the patient. The scale is stored and `ki` is not, since `ki` is a population parameter.
+    for r in rows:
+        if abs(r["ki_scale_applied"] - r["ki_scale"]) > 1e-9:
+            sys.exit(f"refusing to write: {r['name']} did not run at the liver delay requested")
 
     summary = {}
     for route in ("inhaled", "subcutaneous"):
         for k in KI_SCALES:
-            rs = cell(route, k)
+            rs = [r for r in rows if r["route"] == route and r["ki_scale"] == k]
             summary[f"{route}, ki x {k:g}"] = {
                 "n": len(rs),
                 "gir_auc_10h": float(np.median([r["gir_auc_10h"] for r in rs])),

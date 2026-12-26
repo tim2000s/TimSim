@@ -5,24 +5,25 @@ pull request 1919, the arm in which the lung delivered 0.5 U to plasma per label
 more low glucose after doses than the pump arm. This measures what the route alone does to the
 glucose after a meal when the units reaching plasma are held equal and nothing doses in response.
 
-Each adult eats 50 g of carbohydrate on its own basal rate, over ten minutes, since the model
-takes a meal at 5 g per minute. The injected bolus is
-sized per subject, by bisection, so that glucose is back at its pre-meal value 300 minutes later;
-that is a modelling choice standing in for a correct carbohydrate ratio, since the population
-table's ratio is physiological and the titrated one belongs to a loop. Two inhaled arms follow.
-One delivers the same units to plasma through the lung compartment of Visentin et al. (Diabetes
-Technol Ther 2016;18(9):574-585), `ka` = 0.026 per minute. The other rounds the bolus to a
-cartridge as the INHALE-3 conversion does (under 4 U to a 4 U cartridge, 4 to under 6 to 8 U, 6
-to under 8 to 12 U, 8 or more to 16 U) and delivers 0.5 U per labelled unit, the figure of the
-bench arm in question; the lung of `examples/inhaled_insulin_clamp.py` delivers 0.35. The table
-stops at 16 U, and the number of subjects at each cartridge is recorded.
+Each adult eats 50 g of carbohydrate on its own basal rate, over ten minutes, since the model takes
+a meal at 5 g per minute. The injected bolus is sized per subject, by bisection, so that glucose is
+back at its pre-meal value 300 minutes later; that is a modelling choice standing in for a correct
+carbohydrate ratio, since the population table's ratio is physiological and the titrated one
+belongs to a loop. Two inhaled arms follow. One delivers the same units to plasma through the lung
+compartment of Visentin et al. (Diabetes Technol Ther 2016;18(9):574-585), `ka` = 0.026 per minute.
+The other rounds the bolus to a cartridge as the INHALE-3 conversion does (under 4 U to a 4 U
+cartridge, 4 to under 6 to 8 U, 6 to under 8 to 12 U, 8 or more to 16 U) and delivers 0.5 U per
+labelled unit, the figure of the bench arm in question; the lung of
+`examples/inhaled_insulin_clamp.py` delivers 0.35. The table stops at 16 U, and the number of
+subjects at each cartridge is recorded.
 
 What is read is interstitial glucose without sensor error, as the change from the pre-meal value,
-so the figures say nothing about a threshold: these subjects sit at their own basal glucose,
-which is above the range a loop holds them in. No settings are read, so titration does not enter
-and the subjects are taken in population order.
+so the figures say nothing about a threshold: these subjects sit at their own basal glucose, which
+is above the range a loop holds them in. No settings are read, so titration does not enter and the
+subjects are taken in population order.
 
     python examples/inhaled_meal.py --subjects 40 --workers 7
+
 """
 import argparse
 import json
