@@ -56,7 +56,8 @@ an interval and a verdict, since a bare point estimate is not a finding.
 
 ## Tests
 
-`pytest -q`, which takes about three minutes. The load-bearing test is
+`pip install -e ".[dev]"` for pytest, then `pytest -q`, which takes about fifteen minutes
+in a fresh clone, where the oref0 and Boost tests skip. The load-bearing test is
 `test_closure_reproduces_every_published_subject`: it checks that the steady-state
 relations in `population/derive.py` reproduce all thirty published subjects. A failure
 there means nothing else in the population is trustworthy.

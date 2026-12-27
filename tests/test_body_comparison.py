@@ -40,3 +40,19 @@ def test_compared_rankings_ran_on_the_same_code(first, second):
 def test_the_guard_fails_across_the_issue_54_fix():
     """The September S2008 ranking against the Hovorka one, the comparison that was made."""
     assert code_differs("a2d609c", "07fd086")
+
+
+def test_the_quoted_sign_agreement_matches_the_rankings():
+    """The count `docs/HOVORKA.md` and `hovorka_gap.py` quote is the files' count (ISSUES 56)."""
+    diffs = []
+    for f in PAIRS[0]:
+        with open(os.path.join(MEASUREMENTS, f)) as fh:
+            diffs.append({(tuple(r["pair"]), r["key"]): r["paired_diff"]
+                          for r in json.load(fh)["pairs"]
+                          if r["key"] in ("tir", "tbr70", "lbgi")})   # the document's three
+    s, h = diffs
+    assert (len(s), sum((s[k] > 0) == (h[k] > 0) for k in s)) == (18, 15)
+    for doc, quoted in (("docs/HOVORKA.md", "agree in sign on fifteen"),
+                        ("examples/hovorka_gap.py", "Fifteen of eighteen comparisons agree")):
+        with open(os.path.join(REPO, doc)) as fh:
+            assert quoted in " ".join(fh.read().split()), f"{doc} no longer quotes the count"

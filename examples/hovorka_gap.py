@@ -1,12 +1,13 @@
 """Why hypoglycaemia differences between drivers are larger on the Hovorka body than on S2008.
 
-`docs/HOVORKA.md` ran the driver ranking on both bodies at the same code. Seventeen of eighteen
-pairs agree in sign, and every hypoglycaemia difference involving the Control-IQ stand-in is three
-to five times larger on Hovorka: the stand-in minus the trend loop is +3.01 [1.77, 3.56] points
-below 70 mg/dL there against +1.07 [0.86, 1.69] on S2008. Boost minus the trend loop resolves on
-Hovorka at -1.41 [-2.10, -0.91] and not on S2008 at 0.04 [-0.13, 0.34]. This producer locates
-where the difference in size arises. It doses nobody and changes no body: every arm that alters
-an equation does so inside this script, for the run it is in.
+`docs/HOVORKA.md` ran the driver ranking on both bodies at the same code. Fifteen of eighteen
+comparisons agree in the sign of the point estimate and one reverses, and every hypoglycaemia
+difference involving the Control-IQ stand-in is three to five times larger on Hovorka: the stand-in
+minus the trend loop is +3.01 [1.77, 3.56] points below 70 mg/dL there against +1.07 [0.86, 1.69]
+on S2008. Boost minus the trend loop resolves on Hovorka at -1.41 [-2.10, -0.91] and not on S2008
+at 0.04 [-0.13, 0.34]. This producer locates where the difference in size arises. It doses nobody
+and changes no body: every arm that alters an equation does so inside this script, for the run it
+is in.
 
 Stages, each writing its own file under `docs/measurements/`:
 

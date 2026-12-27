@@ -94,7 +94,7 @@ python -m timsim.population.hovorka --n 100      # the second body, optional
 
 The population is generated on your own machine rather than shipped with the package, so
 nothing derived from the published parameter tables is redistributed here. Generation
-takes a few minutes and is deterministic given the seed.
+takes about 25 minutes on an Apple M4 Pro and is deterministic given the seed.
 
 To reproduce a published figure rather than just run the package, install
 `requirements-lock.txt` first. It pins the environment every number in `docs/` was measured
@@ -112,9 +112,10 @@ from timsim import simulate, signatures
 
 r = simulate("adult#001", days=28)
 print(r.summary())
-# {'name': 'adult#001', 'days': 28, 'completed': True, 'mean': 147.0, 'cv': 29.4,
-#  'tir': 77.0, 'tbr': 1.1, 'tar': 21.9, 'insulin_per_day': 56.3, 'rescues': 24,
-#  'unannounced_meals': 34, 'isf_weekly_cv': 5.8}
+# Rounded to one decimal:
+# {'name': 'adult#001', 'days': 28, 'completed': True, 'mean': 148.9, 'cv': 32.3,
+#  'tir': 75.2, 'tbr': 1.5, 'tar': 23.3, 'insulin_per_day': 59.9, 'rescues': 25,
+#  'unannounced_meals': 60, 'isf_weekly_cv': 9.9}
 ```
 
 A cohort, and how well it matches real data:

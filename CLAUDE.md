@@ -96,10 +96,10 @@ rather than blurring them. The same runs give 100 excursions below 54 mg/dL on `
 on `cgm`. Comparisons against trial data go on `cgm`, and `validation/compare.py` refuses
 the other pairing.
 
-Delivery passes through `timsim/therapy/limits.py` before it reaches the pump. Basal and
-bolus are quantised to the nearest deliverable increment rather than rounded down, because
+Delivery passes through `timsim/therapy/limits.py` before it reaches the pump. Basal
+rates are quantised to the nearest deliverable increment rather than rounded down, because
 rounding down under-delivers on every cycle and pushes every subject off its steady state
-in the same direction.
+in the same direction. Boluses and ceilings round down, so that a ceiling holds exactly.
 
 The load-bearing test is
 `tests/test_population.py::test_closure_reproduces_every_published_subject`. It checks

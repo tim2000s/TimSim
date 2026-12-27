@@ -37,7 +37,10 @@ import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.expanduser("~/StudioProjects/looping-behaviours/scripts"))
-import commons_raw  # the Commons release files, read from the database
+try:
+    import commons_raw  # the Commons release files, read from the database
+except ImportError:  # only this machine holds the records; `merge_episodes` and its test need none
+    commons_raw = None
 
 MEASUREMENTS = os.path.join(REPO, "docs", "measurements")
 

@@ -181,7 +181,9 @@ floor of 0.30, so the reversal is at the edge of what either design resolves. On
 stand-in takes Hovorka's sign on both hypoglycaemia outcomes. The three other reversals counted
 against the September column came from issue 54.
 
-The two bodies therefore agree in sign on seventeen of the eighteen pairs. The order on time in
+Seventeen of the eighteen comparisons therefore do not reverse, and the point estimates agree in
+sign on fifteen. The other two are Boost and oref0 SMB against the trend loop on time below
+70 mg/dL, where the S2008 interval spans zero. The order on time in
 range is the same on both, oref0 SMB first and the stand-in second, and on both the stand-in has
 the most time below 70 mg/dL and oref0 SMB has more than Boost. They differ in size: every
 hypoglycaemia difference involving the stand-in is three to five times larger on Hovorka, and
@@ -253,7 +255,9 @@ The swap tests put the production term in the loop. Giving Hovorka S2008's autor
 basal, at the S2008 panel's median `kp2` of 0.0036 per minute, lowered the stand-in minus trend
 difference by 1.15 [0.70, 1.64] points, from 2.81 to 1.66 on the 36 subjects completing all four runs, while lowering the trend
 loop's own level only from 4.40 to 3.91. The gap between the bodies on that pair is 1.41 points
-(2.81 against 1.40 on the 35 S2008 subjects completing all four of theirs), so the one term removes 0.5 to 1.2 of it.
+(2.81 against 1.40 on the 35 S2008 subjects completing all four of theirs), so the one term removes 0.5 to 1.2 of it
+with the gap held at 1.41. That range carries the interval of the change alone, and the gap has
+an interval of its own on 35 and 36 subjects, so the upper end is understated.
 Giving S2008 S2013's risk term at r1 = 0.05, which amplifies insulin-dependent uptake below
 basal, raised the same difference by 0.72 [0.34, 1.10], from 1.40 to 2.13, and the stand-in
 against Boost by 1.04 [0.63, 1.48]. In the held-insulin probe the risk term brings S2008 to 38

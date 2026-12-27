@@ -41,7 +41,7 @@ above.
 
 ## Working on this package
 
-Run tests with `pytest -q` from the repository root. The suite takes about three minutes
+Run tests with `pytest -q` from the repository root. The suite takes about eighteen minutes
 and needs simglucose installed along with a generated population under
 `timsim/population/params/`.
 
@@ -55,10 +55,10 @@ Sensor artefacts are inside the loop, not applied afterwards. An algorithm sees 
 compression lows and the jitter, and so does the simulated person. `Result.bg` is the
 untouched truth and is what the safety metrics read.
 
-Delivery passes through `timsim/therapy/limits.py` before it reaches the pump. Basal and
-bolus are quantised to the nearest deliverable increment rather than rounded down, because
+Delivery passes through `timsim/therapy/limits.py` before it reaches the pump. Basal
+rates are quantised to the nearest deliverable increment rather than rounded down, because
 rounding down under-delivers on every cycle and pushes every subject off its steady state
-in the same direction.
+in the same direction. Boluses and ceilings round down, so that a ceiling holds exactly.
 
 The load-bearing test is
 `tests/test_population.py::test_closure_reproduces_every_published_subject`. It checks

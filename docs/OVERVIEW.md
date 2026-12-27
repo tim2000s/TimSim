@@ -30,9 +30,10 @@ artefacts, inside the loop rather than applied afterwards, so an algorithm sees 
 the simulated person. The infusion site fails quietly and gets noticed late.
 
 The rig is the sensor, the pump and the delivery limits, which sit between the person and the
-algorithm and distort what each knows about the other. Delivery is quantised to the nearest
-deliverable increment rather than rounded down, because rounding down under-delivers on every
-cycle and pushes every subject off its steady state in the same direction.
+algorithm and distort what each knows about the other. Basal rates are quantised to the
+nearest deliverable increment rather than rounded down, because rounding down under-delivers on
+every cycle and pushes every subject off its steady state in the same direction. Boluses and
+ceilings round down, so that a ceiling holds exactly.
 
 The controller is whatever is dosing, and it is not part of the person. Four are available: an
 open-loop regimen with meal boluses, a built-in correction loop, and two systems compiled from

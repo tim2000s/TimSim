@@ -1410,3 +1410,44 @@ designs' floors. `docs/HOVORKA.md` carries the corrected comparison.
 
 `tests/test_body_comparison.py` now fails when two rankings set side by side in that document ran
 on different simulation or driver code, and fails on the September pair that was used.
+
+## 56. Faults that showed only away from the developer's machine
+
+Found 27 December 2026 by two outside reviews of the public tree at fbf65ea (Gemini through agy
+and gpt-6-sol through Codex), each working from a fresh clone, the day before an article was due
+to send readers to the repository. The faults share a cause: the work had been run on one
+machine, and the one thing run elsewhere, the CI workflow, had not been read.
+
+The README's install gave a package that could not be imported on Python 3.12 or later. gym
+0.9.4, which simglucose imports, needs `distutils` and `pkg_resources`, and a new environment on
+those versions has neither. `setuptools<81` is now a dependency in `pyproject.toml`.
+
+`pytest -q` stopped at collection. `examples/real_rescues.py` imported `commons_raw` from another
+local repository at module level (8d8ec45, 1 December), and `tests/test_merge_episodes.py` imports
+that producer. With that file set aside, two cases of
+`test_sql_and_python_agree_on_real_subjects` failed without psycopg2, because the import that
+needs it came before the connection that skips. The `commons_raw` import is now tolerated, and in
+the meal-shape test the connection comes first.
+
+`docs/HOVORKA.md` and the docstring of `examples/hovorka_gap.py` said seventeen of the eighteen
+comparisons agreed in sign between the bodies. The ranking files give fifteen, as the README
+already said: seventeen is the number that do not reverse. The same document gave the share of
+the between-body gap removed by the autoregulation swap as 0.5 to 1.2 without saying that the gap
+was held at its point value.
+
+`AGENTS.md`, `CLAUDE.md`, `docs/OVERVIEW.md` and `REVIEW.md` item 7 said delivery is quantised to
+the nearest increment. `therapy/limits.py` does that for basal rates and rounds boluses and
+ceilings down.
+
+The README's first example printed a summary the code no longer gives (time in range 77.0
+against 75.2 now), and it put the population build at a few minutes where it took 24 minutes.
+
+What catches each. The CI workflow runs the suite on a fresh machine, so it covers the collection
+error and the two failing cases. It failed on main on 14 November and 27 December and was not
+read. It still fails after this change for a separate reason: it builds three subjects of each
+age group, and the suite names others and asserts on the size of the full cohort.
+`tests/test_body_comparison.py` now recounts the sign agreement from the two ranking files and
+fails when `docs/HOVORKA.md` or the `hovorka_gap.py` docstring states another count. Nothing
+catches the install fault, since the workflow installs the same setuptools pin itself before the
+package. Nothing checks the share caveat, the rounding wording, or the README's example output
+and build time.

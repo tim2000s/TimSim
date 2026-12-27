@@ -139,9 +139,10 @@ def test_sql_and_python_agree_on_real_subjects(window):
     Ten Loop participants is a few thousand meals, which is enough for a disagreement in tie
     breaking or in the boundary of the isolation test to show up.
     """
+    # First, since the module imported next needs psycopg2 and this skips without it.
+    conn = _connect()
     from examples.real_meal_shape import SQL, params
 
-    conn = _connect()
     with conn, conn.cursor() as cur:
         cur.execute("select subject_id from studies.subject where study_name='Loop' "
                     "order by subject_id limit 10")

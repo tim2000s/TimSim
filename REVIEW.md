@@ -7,7 +7,7 @@ change; record it, do not block on it).
 
 The tiers, and the checks each tier requires, are set in the global instructions and adapted here
 to a simulator. Two records sit behind this file. `docs/ISSUES.md` is the incident log, numbered 1
-to 54 at the time of writing, and `docs/REVIEW.md` holds the findings of the August 2026 critical
+to 56 at the time of writing, and `docs/REVIEW.md` holds the findings of the August 2026 critical
 review, numbered R1 to R34. The table at the end maps each entry to what now catches it.
 
 ## Tiers in this repository
@@ -76,11 +76,11 @@ instructions and items 19 to 28 below.
 6. A controller holding a ledger or history implements `reset`, and `reset` leaves no index into
    anything it cleared (R31, R32). Guards: `test_a_reused_controller_does_not_carry_state_between_runs`,
    `test_resetting_a_controller_clears_the_index_into_its_own_dose_list`.
-7. Delivery passes through `therapy/limits.py`; basal and bolus are quantised to the nearest
-   increment, ceilings hold at non-increment boundaries, scheduled basal is never withheld, and
-   withheld basal counts negatively (R7, R8, R27). A check on a ceiling asserts that the ceiling
-   held, not that the clamp fired (issue 33). Guards: the ceiling and insulin-on-board tests in
-   `tests/test_therapy.py`.
+7. Delivery passes through `therapy/limits.py`; basal rates are quantised to the nearest
+   increment and boluses round down, ceilings hold at non-increment boundaries, scheduled basal
+   is never withheld, and withheld basal counts negatively (R7, R8, R27). A check on a ceiling
+   asserts that the ceiling held, not that the clamp fired (issue 33). Guards: the ceiling and
+   insulin-on-board tests in `tests/test_therapy.py`.
 8. Every input an adapter sends to an algorithm is traced to simulation state. A constant, an
    epoch, or a `getattr` default standing in for a field the algorithm reads is a finding, and the
    trace is done through the vendored or bridged code rather than inferred (R16, R17, R19, R25).
@@ -226,6 +226,8 @@ instructions and items 19 to 28 below.
 | 52. Real reference pooled children with adults | Item 22 |
 | 53. Documents quoted figures no file produced | Item 24 |
 | 54. oref adapter pruned insulin early, on the wrong curve | Items 8 and 9; the two named tests |
+| 55. Rankings on two bodies compared across a fix | `tests/test_body_comparison.py` |
+| 56. Faults that showed only away from the developer's machine | The CI workflow for the suite, which was failing unread; `test_the_quoted_sign_agreement_matches_the_rankings` for the count; nothing yet for the install or the rounding wording |
 | R1, R2. Titration and benchmark on one seed; scripts on different seeds | Item 4 |
 | R4, R13, R22. Documented modelling choices | Nothing in this list; recorded at the definition |
 | R5. Population fingerprint misses the questionnaire | Nothing yet (pre-existing) |
