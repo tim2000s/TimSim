@@ -11,6 +11,10 @@ Each record is written with one `os.write` on a file opened for appending, so li
 workers do not interleave. A failure to write gives a warning and the run carries on: the ledger is a
 count, and losing a line must not cost a run.
 
+Lines written before 26 December 2026 hold the subject's name as the controller for every controller
+named after its subject (oref, Boost and `ReferenceAID`), so those can be attributed only through their
+script, where it survives.
+
     python -m timsim.runlog     totals by script and controller
 """
 
@@ -40,31 +44,43 @@ def _commit():
     return _git("rev-parse", "HEAD")
 
 
-def record(result):
+def _controller(result, driver):
+    """The algorithm that ran. The bridge controllers take the subject's name as their own, so for them
+    the label on the result says who and not what, and the class is logged in its place: the nearest one
+    in `timsim.controller`, so that a producer's own subclass counts under the algorithm it wraps."""
+    if driver is None or result.controller != result.name:
+        return result.controller
+    classes = type(driver).__mro__
+    ours = (c for c in classes if c.__module__.startswith("timsim.controller."))
+    return next(ours, classes[0]).__name__
+
+
+def record(result, driver=None):
     p = path()
     if p is None:
         return
     simulated = len(result.minutes) * result.sample_time / 1440.0
-    line = (
-        json.dumps(
-            {
-                "when": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "subject": result.name,
-                "days_requested": result.days_requested,
-                "days_simulated": round(simulated, 3),
-                "controller": result.controller,
-                "body": result.meta.get("body"),
-                "seed": result.meta.get("seed"),
-                "script": os.path.abspath(sys.argv[0])
-                if sys.argv and sys.argv[0]
-                else None,
-                "commit": _commit(),
-            },
-            default=str,  # a numpy seed or day count must not fail a finished run
-        )
-        + "\n"
-    )
     try:
+        line = (
+            json.dumps(
+                {
+                    "when": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "subject": result.name,
+                    "days_requested": result.days_requested,
+                    "days_simulated": round(simulated, 3),
+                    "controller": _controller(result, driver),
+                    "body": result.meta.get("body"),
+                    "seed": result.meta.get("seed"),
+                    # abspath raises when the working directory has been deleted
+                    "script": os.path.abspath(sys.argv[0])
+                    if sys.argv and sys.argv[0]
+                    else None,
+                    "commit": _commit(),
+                },
+                default=str,  # a numpy seed or day count must not fail a finished run
+            )
+            + "\n"
+        )
         p.parent.mkdir(parents=True, exist_ok=True)
         fd = os.open(p, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:

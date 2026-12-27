@@ -723,7 +723,10 @@ def simulate(name, days=28, seed=0, layers=DEFAULT_LAYERS,
         try:
             driver.reset()
         except NotImplementedError:
-            pass
+            # debug and not a warning: every controller that inherits simglucose's reset lands here
+            import logging
+            logging.getLogger(__name__).debug("%s.reset() raised NotImplementedError",
+                                              type(driver).__name__)
 
     # Prime with the subject's own scheduled basal rather than zero. simglucose's examples
     # open with a zero-insulin step, which kicks a subject off the steady state its
@@ -881,7 +884,7 @@ def simulate(name, days=28, seed=0, layers=DEFAULT_LAYERS,
     from ..analysis.cohort import classify_termination
     result.termination = classify_termination(result)
     from .. import runlog
-    runlog.record(result)
+    runlog.record(result, driver)
     return result
 
 
