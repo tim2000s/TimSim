@@ -171,6 +171,7 @@ REAL_PERUSER = os.path.join(OREF, "results", "post_cob_isf_peruser.parquet")
 COHORT = os.path.join(OREF, "canonical_cohort.json")
 COB_COL = {"oref_v5": '"sug_COB"', "oref_v7": "sug_cob"}
 WORKERS = 7
+MGDL_PER_MMOL = 18.018
 ARMS = {"shipped": {}, "night_resistant": {"night_si": 0.7}}
 
 # The real script's constants, in minutes.
@@ -269,14 +270,14 @@ def real_job(args):
                         conn, params=(user,))
     finally:
         conn.close()
-    pisf = isf * 18.018 if isf < 20 else isf
+    pisf = isf * MGDL_PER_MMOL if isf < 20 else isf
     act = pd.to_numeric(d.act, errors="coerce").fillna(0.0).values
     cob = pd.to_numeric(d.cob, errors="coerce").fillna(0.0).values
     t = d.ts.values.astype(float) / 60.0
     iob = pd.to_numeric(d.iob, errors="coerce").fillna(0.0).values
     out = night_rows(t, d.bg.values, act, cob, np.full(len(d), pisf), d.hour.values, iob,
                      np.full(len(d), basal))
-    out.update(subject=user, table=table, profile_isf=float(pisf))
+    out.update(subject=user)
     return out
 
 
@@ -526,7 +527,7 @@ def main():
     json.dump({"provenance": provenance.stamp(), "subjects": subs, "days": a.days,
                "seed": seeds.BENCH, "arms": ARMS, "reproduction": repro,
                "real_reproduction": real_repro, "stats": stats, "control": control,
-               "verdicts": verdicts, "real_per_user": real, "per_run": sim},
+               "verdicts": verdicts, "per_run": sim},  # no row per real person (issue 57)
               open(OUT, "w"), indent=1)
     print(f"wrote {OUT}")
 

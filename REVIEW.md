@@ -7,7 +7,7 @@ change; record it, do not block on it).
 
 The tiers, and the checks each tier requires, are set in the global instructions and adapted here
 to a simulator. Two records sit behind this file. `docs/ISSUES.md` is the incident log, numbered 1
-to 56 at the time of writing, and `docs/REVIEW.md` holds the findings of the August 2026 critical
+to 57 at the time of writing, and `docs/REVIEW.md` holds the findings of the August 2026 critical
 review, numbered R1 to R34. The table at the end maps each entry to what now catches it.
 
 ## Tiers in this repository
@@ -228,6 +228,7 @@ instructions and items 19 to 28 below.
 | 54. oref adapter pruned insulin early, on the wrong curve | Items 8 and 9; the two named tests |
 | 55. Rankings on two bodies compared across a fix | `tests/test_body_comparison.py` |
 | 56. Faults that showed only away from the developer's machine | The CI workflow for the suite, which was failing unread; `test_the_quoted_sign_agreement_matches_the_rankings` for the count; the workflow's Python 3.12 job for the install, since 28 December 2026; nothing yet for the rounding wording |
+| 57. A row per real person in a public result file | Item 30; `tests/test_private_rows.py` for the Trio table and the `real_per_user` key |
 | R1, R2. Titration and benchmark on one seed; scripts on different seeds | Item 4 |
 | R4, R13, R22. Documented modelling choices | Nothing in this list; recorded at the definition |
 | R5. Population fingerprint misses the questionnaire | Nothing yet (pre-existing) |

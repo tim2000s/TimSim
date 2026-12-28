@@ -1455,3 +1455,27 @@ and build time.
 On 28 December 2026 the workflow was changed on both counts. It builds the full 100 subjects, and
 it no longer installs setuptools itself, so the package's dependency has to bring the pin and the
 Python 3.12 job covers the install fault.
+
+## 57. A public result file carried one row per real person, 22 of them from records that are not public
+
+Found 27 December 2026 by one of the two outside reviews of entry 56 (gpt-6-sol through Codex),
+both of which were also asked to look for participant identifiers.
+`docs/measurements/night_sensitivity.json` had held a `real_per_user` block since 4 October 2026:
+one row for each of the 115 real people on the real side of the comparison. Each row named the
+person by identifier and the table the record came from, and gave the profile sensitivity beside
+the night statistics. 93 rows came from the OpenAPS Data Commons and 22 from Trio records that
+are not public. Item 30 of `REVIEW.md` forbids participant identifiers in results. It dates from
+19 October 2026, after the file was committed, and the block was still there when that review
+read the file.
+
+Nothing read the block. The summary statistics in the same file are computed before it is
+written, and no script or test loads it. On 28 December 2026 the block was taken out of the file
+with every other key left as it was. `examples/night_sensitivity.py` no longer writes it, and no
+longer adds the table and the profile sensitivity to a real person's row. The statistics over the
+115 people stay. Earlier commits still hold the rows.
+
+`tests/test_private_rows.py` now fails when a JSON file under `docs/measurements` names the Trio
+table or has a `real_per_user` key. It does not see rows per person written under another name
+without the table. Other result files still carry a row per person from the Data Commons and the
+JAEB studies, which others can obtain. The developer chose on 27 December 2026 to leave those,
+and nothing checks for them.
