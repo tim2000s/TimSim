@@ -18,11 +18,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: |
-          python -m pip install --upgrade pip "setuptools<81"
+          # No setuptools here: the package's own dependency has to bring the pin, as it
+          # does for someone following the README (issue 56).
+          python -m pip install --upgrade pip
           pip install -e ".[dev]"
-      - name: Build a small population
-        # The full 100 takes a few minutes; CI checks the generator works and the
-        # subjects it produces are consistent, not the shipped population itself.
-        run: python -m timsim.population.build --n 9 --quiet
+      - name: Build the population
+        # The full 100, about 25 minutes on an Apple M4 Pro. The suite names subjects up to
+        # adult#034 and takes medians over the cohort, and 100 is the smallest default build
+        # that has them.
+        run: python -m timsim.population.build --n 100 --quiet
       - name: Test
         run: pytest -q

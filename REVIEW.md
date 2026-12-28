@@ -227,7 +227,7 @@ instructions and items 19 to 28 below.
 | 53. Documents quoted figures no file produced | Item 24 |
 | 54. oref adapter pruned insulin early, on the wrong curve | Items 8 and 9; the two named tests |
 | 55. Rankings on two bodies compared across a fix | `tests/test_body_comparison.py` |
-| 56. Faults that showed only away from the developer's machine | The CI workflow for the suite, which was failing unread; `test_the_quoted_sign_agreement_matches_the_rankings` for the count; nothing yet for the install or the rounding wording |
+| 56. Faults that showed only away from the developer's machine | The CI workflow for the suite, which was failing unread; `test_the_quoted_sign_agreement_matches_the_rankings` for the count; the workflow's Python 3.12 job for the install, since 28 December 2026; nothing yet for the rounding wording |
 | R1, R2. Titration and benchmark on one seed; scripts on different seeds | Item 4 |
 | R4, R13, R22. Documented modelling choices | Nothing in this list; recorded at the definition |
 | R5. Population fingerprint misses the questionnaire | Nothing yet (pre-existing) |

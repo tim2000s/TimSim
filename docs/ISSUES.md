@@ -1451,3 +1451,7 @@ fails when `docs/HOVORKA.md` or the `hovorka_gap.py` docstring states another co
 catches the install fault, since the workflow installs the same setuptools pin itself before the
 package. Nothing checks the share caveat, the rounding wording, or the README's example output
 and build time.
+
+On 28 December 2026 the workflow was changed on both counts. It builds the full 100 subjects, and
+it no longer installs setuptools itself, so the package's dependency has to bring the pin and the
+Python 3.12 job covers the install fault.
