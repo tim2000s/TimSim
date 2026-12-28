@@ -16,6 +16,21 @@ absolute terms and it does not settle open loop against closed loop. The hypogly
 not described well enough for a figure below 54 mg/dL to be quoted without the caveat in the
 second table.
 
+## Figures measured before the oref adapter fix
+
+Until 9 October 2026 the oref0 adapter handed oref about half the insulin on board
+(`docs/ISSUES.md`, issue 54). On twelve adults the fix changed oref0 SMB's time below 70 mg/dL by
+-2.16 points [-2.69, -1.69] and its time in range by +0.32 [-1.09, +1.71], as mean paired
+differences (`issue54_effect.json`). The Boost adapter changed by its insulin curve alone, which has
+not been measured, and the trend loop and the Control-IQ stand-in were not touched. The driver
+ranking was rerun on 9 November 2026 and the section below carries the rerun.
+
+A figure marked "pre-fix" on this page was measured under oref0 SMB or Boost before the fix and
+has not been rerun. It records what was measured then, and issue 54 asks for a rerun before it is
+quoted. The covered meal rise (`insulin_by_peak.json`) is pre-fix and was also measured on
+untitrated settings. The meal-yield ranking (`meal_yield_ranking.json`) is pre-fix on titrated
+settings.
+
 ## What a figure was measured on
 
 A number from this bench, unless its provenance block says otherwise, was measured on the sensor
@@ -27,12 +42,12 @@ signals differ by the sensor model alone and the difference is not small: the sa
 100 excursions below 54 mg/dL on `bg` and 380 on `cgm`. `docs/METHODS.md` sets out each of
 these choices and what moving one does.
 
-A quoted result carries its settings digest, its population fingerprint, its target, its
-reference population, its completion count and why its runs ended, because across four
-configurations of one unmodified algorithm time below 70 mg/dL spans 2.75 to 7.61 per cent
-where the two algorithms compared on a fixed configuration differ by 3.37 points
-(`docs/METHODS.md`, "What a result has to carry"). A figure without those is a figure about
-the harness.
+A quoted result carries its settings digest, its population fingerprint, its target, its reference
+population, its completion count and why its runs ended, because across four configurations of one
+unmodified algorithm time below 70 mg/dL spans 2.75 to 7.61 per cent where the two algorithms
+compared on a fixed configuration differ by 3.37 points (both pre-fix, the algorithm being oref0
+SMB; `docs/METHODS.md`, "What a result has to carry"). A figure without those is a figure about the
+harness.
 
 ## Comparisons the bench supports
 
@@ -48,27 +63,28 @@ The first row is the one the bench was built for, and its dependence on the larg
 residual was measured. Raising the meal rise of the published model until oref0 SMB's covered
 rise reads the real 15.1 mg/dL per 10 g leaves the order of the three closed-loop drivers where
 it was and moves no difference among them by more than 2.0 points at the estimate, or 3.7 at
-the edge of the interval, on twenty subjects (`meal_yield_ranking.json`).
+the edge of the interval, on twenty subjects (`meal_yield_ranking.json`, pre-fix).
 
 ## The ranking, on the shipped configuration
 
-Measured on 6 September 2026 by `examples/rank_drivers.py` (`driver_ranking.json`, 200 runs in
-51 minutes): the forty-adult panel, 28 days on the bench month, the four closed-loop drivers
-under the shipped configuration, and the built-in trend loop a second time on a second month
-(`seeds.AA`) as the A/A arm. The fifty-eight runs this shares with `meal_yield_ranking.json`
-reproduced it to the decimal. Each column is over that driver's completers, as median, mean and
-range, the way the trials report; the terminations are listed beneath.
+Measured on 9 November 2026 by `examples/rank_drivers.py` (`driver_ranking_s2008_current.json`,
+200 runs at 946c8f5): the forty-adult panel, 28 days on the bench month, the four closed-loop
+drivers under the shipped configuration, and the built-in trend loop a second time on a second
+month (`seeds.AA`) as the A/A arm. It replaces the run of 6 September 2026
+(`driver_ranking.json`), which was made before the adapter fix and gave oref0 SMB 3.92 per cent
+of time below 70 mg/dL where this run gives 1.86. The trend loop and the Control-IQ stand-in
+reproduced their September medians to the decimal. Each column is over that driver's completers,
+as median, mean and range, the way the trials report; the terminations are listed beneath.
 
 | Driver | n | TIR % | TBR70 % | TBR54 % | TAR180 % | LBGI | U/day |
 |---|---|---|---|---|---|---|---|
 | trend loop | 40 | 77.3, 78.5 (66.2–88.5) | 1.30, 1.80 (0.55–4.75) | 0.24, 0.49 (0.02–1.84) | 20.7, 19.7 (6.7–31.0) | 0.46, 0.55 (0.18–1.25) | 55.9 |
 | Control-IQ stand-in | 39 | 81.4, 80.6 (60.9–90.5) | 2.49, 3.36 (1.10–7.78) | 0.63, 1.06 (0.15–2.96) | 15.5, 16.0 (6.1–33.5) | 0.68, 0.91 (0.33–1.97) | 59.6 |
-| Boost | 40 | 79.5, 79.4 (64.6–91.8) | 1.35, 1.65 (0.26–5.87) | 0.21, 0.43 (0.02–1.98) | 19.5, 18.9 (6.0–33.4) | 0.44, 0.50 (0.11–1.57) | 55.1 |
-| oref0 SMB | 38 | 86.1, 84.4 (69.5–92.8) | 3.92, 4.17 (1.12–9.61) | 0.99, 1.25 (0.22–3.79) | 9.8, 11.5 (3.4–26.6) | 1.10, 1.20 (0.52–2.46) | 65.9 |
+| Boost | 40 | 80.5, 79.9 (67.8–89.3) | 1.66, 1.93 (0.52–5.92) | 0.36, 0.57 (0.05–1.96) | 18.1, 18.1 (5.8–30.5) | 0.51, 0.58 (0.13–1.57) | 55.6 |
+| oref0 SMB | 39 | 85.1, 84.1 (71.3–94.1) | 1.86, 2.34 (0.20–7.85) | 0.40, 0.66 (0.02–2.23) | 11.9, 13.6 (3.2–27.4) | 0.62, 0.73 (0.14–2.09) | 60.8 |
 
-Three of 160 runs ended early: one hypoglycaemic under the stand-in (adult#033, day 14) and,
-under oref0 SMB, one hypoglycaemic (adult#020, day 15) and one hyperglycaemic with the infusion
-site not absorbing (adult#014, day 24). Every figure in the table is conditioned on the rest.
+Two of 160 runs ended early, both hypoglycaemic: one under the stand-in (adult#033, day 14) and
+one under oref0 SMB (adult#027, day 6). Every figure in the table is conditioned on the rest.
 
 The floor was measured on the design itself. The trend loop against itself across two months
 gives a paired median of +0.86 points of time in range [-2.49, 1.90], so the null comes out
@@ -86,41 +102,42 @@ that outcome and the interval clears zero.
 
 | Pair (second minus first) | n | TIR, points | TBR70, points | TBR54, points | LBGI |
 |---|---|---|---|---|---|
-| trend, oref0 SMB | 38 | +5.78 [4.38, 8.00] | +2.54 [1.74, 3.14] | +0.74 [0.51, 0.93] | +0.70 [0.44, 0.83] |
-| Boost, oref0 SMB | 38 | +4.58 [2.98, 7.22] | +2.58 [1.95, 3.05] | +0.76 [0.60, 1.00] | +0.72 [0.57, 0.86] |
-| Control-IQ stand-in, oref0 SMB | 37 | +4.61 [0.93, 5.33] | +1.05 [0.35, 1.72] | +0.22 [-0.02, 0.51] | +0.35 [0.14, 0.50] |
+| trend, oref0 SMB | 39 | +5.36 [4.63, 7.30] | +0.29 [-0.05, 1.10] | +0.14 [0.05, 0.31] | +0.14 [0.05, 0.26] |
+| Boost, oref0 SMB | 39 | +4.03 [3.34, 5.01] | +0.45 [0.11, 0.98] | +0.14 [0.01, 0.25] | +0.21 [0.08, 0.31] |
+| Control-IQ stand-in, oref0 SMB | 38 | +3.63 [2.77, 4.30] | -0.66 [-1.59, -0.03] | -0.19 [-0.43, -0.06] | -0.13 [-0.27, 0.03] |
 | trend, Control-IQ stand-in | 39 | +2.17 [1.30, 4.22] | +1.07 [0.86, 1.69] | +0.36 [0.24, 0.64] | +0.27 [0.21, 0.36] |
-| Control-IQ stand-in, Boost | 39 | -1.18 [-3.37, -0.21] | -1.08 [-1.51, -0.84] | -0.30 [-0.58, -0.24] | -0.28 [-0.35, -0.26] |
-| trend, Boost | 40 | +1.23 [0.61, 2.03] | -0.21 [-0.35, 0.06] | +0.01 [-0.06, 0.04] | -0.06 [-0.09, 0.01] |
+| Control-IQ stand-in, Boost | 39 | -1.17 [-2.08, 0.32] | -0.84 [-1.51, -0.60] | -0.30 [-0.40, -0.19] | -0.24 [-0.33, -0.16] |
+| trend, Boost | 40 | +1.18 [0.47, 2.46] | +0.04 [-0.13, 0.34] | +0.01 [-0.01, 0.12] | -0.00 [-0.05, 0.08] |
 
-What the bench resolves. oref0 SMB sits first on time in range and last on every hypoglycaemia
-measure: 4.6 to 5.8 points of time in range above each of the other three, clear of the 2.78
-floor, bought with 2.5 points more time below 70 mg/dL than the trend loop or Boost and 1.05
-more than the stand-in, and a low blood glucose index 0.35 to 0.72 higher against a floor of
-0.14. The stand-in sits between: below oref0 SMB on every measure, and above the trend loop and
-Boost on time below 70 and 54 mg/dL and on the index by amounts that clear their floors. The
-trend loop and Boost are not separated on any outcome; their 1.23 points of time in range has
-an interval clear of zero and sits under the floor, and the same holds for the stand-in's 2.17
-over the trend loop. An interval that clears zero on a median and a floor set from the paired
-standard deviation of the mean answer different questions, and where they disagree the
-difference is reported as unresolved at this size.
+What the bench resolves. oref0 SMB sits first on time in range, 3.6 to 5.4 points above each of the
+other three and clear of the 2.78 floor. On hypoglycaemia it sits between the stand-in and the other
+two drivers. Against the stand-in it spends 0.66 points less time below 70 mg/dL, which is resolved,
+and its low blood glucose index is 0.13 lower, which is not. Its excess over the trend loop and
+Boost on time below 70 mg/dL, 0.29 and 0.45 points, is under the 0.59 floor. On the index the same
+two excesses are 0.14 and 0.21 against a floor of 0.14, and the first clears that floor by less than
+0.01. The stand-in has the most time below 70 and 54 mg/dL and the highest index, above the trend
+loop and Boost by amounts that clear their floors; its 0.19 points more time below 54 mg/dL than
+oref0 SMB is under the 0.25 floor. The trend loop and Boost are not separated on any outcome; their
+1.18 points of time in range has an interval clear of zero and sits under the floor, and the same
+holds for the stand-in's 2.17 over the trend loop. An interval that clears zero on a median and a
+floor set from the paired standard deviation of the mean answer different questions, and where they
+disagree the difference is reported as unresolved at this size.
 
-Against the registration (docstring of `examples/rank_drivers.py`). The order on time in range
-and on time below 70 mg/dL came out as registered. The oref0 SMB margins on time in range sit
-inside the twenty-subject intervals, and its hypoglycaemia excess over the trend loop and Boost
-sits inside the registered 2.0 to 2.9 points; the excess over the stand-in, 1.05, is what was
-registered for that pair. The stand-in's shortfall to oref0 SMB on time in range, 4.6 points,
-is above the 1 to 3 registered from the DCLP3-matched cohort under always-announced meals, and
-the difference is reported rather than explained. Completion, 157 of 160, is one above the
-registered band. The floor missed the registration: a paired standard deviation of 6.28 where
-3 to 5 was expected, so the design resolves 2.8 points rather than the 2 that had been carried
-from level 5, and the first table of this page reads accordingly.
+Against the registration (`docs/HOVORKA.md`, "The S2008 ranking at the same code: registration").
+From the fix alone, oref0 SMB minus the trend loop was expected near +0.4 points on time below
+70 mg/dL with an interval that might include zero, and near the 5.78 of September on time in
+range. The run gave +0.29 [-0.05, 1.10] and +5.36 [4.63, 7.30]. The trend loop and the stand-in
+were expected within the A/A floor of their September figures and reproduced them. Boost had no
+expectation and moved from 1.35 to 1.66 per cent of time below 70 mg/dL. Completion was 158 of
+160. The floor is the one measured in September, a paired standard deviation of 6.28 where 3 to
+5 had been registered for that run, so the design resolves 2.8 points rather than the 2 that had
+been carried from level 5, and the first table of this page reads accordingly.
 
 The residuals to carry beside this table are the ones in the next section. The order among the
-three closed loops has been shown not to depend on the meal rise bound at the size a panel of
-twenty resolves; the absolute figures in the first table do depend on the reference, by 5 to
-16 points of time in range, and the hypoglycaemia columns are spread four to five times wider
-across subjects than a trial's across people.
+closed loops was shown not to depend on the meal rise bound at the size a panel of twenty resolves,
+on runs that are pre-fix. The absolute figures in the first table depend on the reference, by 5 to
+16 points of time in range (both ends pre-fix), and the hypoglycaemia columns are spread about four
+times wider across subjects than a trial's across people.
 
 ## Comparisons the bench does not support
 
@@ -129,47 +146,48 @@ beside any figure that depends on it.
 
 | Comparison | What the bench does instead | Size | Where measured |
 |---|---|---|---|
-| An algorithm's absolute time in range against a real cohort | scores every closed loop above the people it is prescribed to, by an amount set by which cohort is asked | 4.8 points above the OpenAPS Data Commons users, 12.0 above the DCLP3 closed-loop arm, 16.3 above the CLOSE-IT participants; 2.6 of that range is the controller and 1.2 the cohort | `docs/BASELINE.md`, `bench_matrix.json` |
-| Open loop against closed loop | judges the open-loop arm on meals that rise about a third less per gram than a real adult's | the open-loop shortfall on time in range widens by 4.4 to 7.3 points when the rise is brought to the real figure, and its time below 70 mg/dL moves from third of four to first | `meal_yield_ranking.json` |
-| Time below 54 mg/dL, or any figure from the hypoglycaemia tail | spreads the tail four to five times wider across subjects than the trial did across people | ratio of the between-subject spread to the real one 4.38 [3.26, 5.96] against DCLP3 under the Control-IQ stand-in and 4.73 [3.61, 6.38] under oref0 SMB; 1.09 [0.77, 1.76] against the Commons | `spread_ratio.json` |
-| How a person recovers from a low nobody treats | recovers slowly, and about a third of subjects produce no glucose at all under a 55 mg/dL clamp | 105 minutes to 100 mg/dL under the built-in loop and 114 under oref0 SMB against 65 (41 to 119) for Commons users; 86 of 230 adults produce no glucose at 55 mg/dL with the defence off and 79 of 232 at the shipped gain | `low_recovery.json`, `hypo_defence_gain.json` |
-| Whether a fast-acting loop is safe on a person who does not treat lows | eight of 40 adults under oref0 SMB leave the range from below inside 28 days when nothing is eaten, against one when the person treats | the shipped person treats every low it notices, which hides the slow recovery from any figure measured on it | `low_recovery.json` |
+| An algorithm's absolute time in range against a real cohort | scores every closed loop above the people it is prescribed to, by an amount set by which cohort is asked | 4.8 points above the OpenAPS Data Commons users and 16.3 above the CLOSE-IT participants under oref0 SMB (both pre-fix), 12.0 above the DCLP3 closed-loop arm under the Control-IQ stand-in; 2.6 of that range is the controller (pre-fix) and 1.2 the cohort | `docs/BASELINE.md`, `bench_matrix.json` |
+| Open loop against closed loop | judges the open-loop arm on meals that rise about a third less per gram than a real adult's | the open-loop shortfall on time in range widens by 4.4 to 7.3 points when the rise is brought to the real figure, and its time below 70 mg/dL moves from third of four to first (pre-fix) | `meal_yield_ranking.json` |
+| Time below 54 mg/dL, or any figure from the hypoglycaemia tail | spreads the tail about four times wider across subjects than the trial did across people | ratio of the between-subject spread to the real one 4.38 [3.26, 5.96] against DCLP3 under the Control-IQ stand-in; pre-fix, 4.73 [3.61, 6.38] under oref0 SMB against DCLP3 and 1.09 [0.77, 1.76] against the Commons | `spread_ratio.json` |
+| How a person recovers from a low nobody treats | recovers slowly, and about a third of subjects produce no glucose at all under a 55 mg/dL clamp | 105 minutes to 100 mg/dL under the built-in loop and 114 under oref0 SMB (pre-fix) against 65 (41 to 119) for Commons users; 86 of 230 adults produce no glucose at 55 mg/dL with the defence off and 79 of 232 at the shipped gain | `low_recovery.json`, `hypo_defence_gain.json` |
+| Whether a fast-acting loop is safe on a person who does not treat lows | eight of 40 adults under oref0 SMB leave the range from below inside 28 days when nothing is eaten, against one when the person treats (pre-fix) | the shipped person treats every low it notices, which hides the slow recovery from any figure measured on it | `low_recovery.json` |
 | What a dosing change does to a particular person | reproduces the spread of glucose thirty minutes after a stuck high on ten subjects only | 27.0 mg/dL [22.0, 30.7] against 26.5 to 33.5 real, inside the range for the first time and at its confident end | `docs/VALIDATION.md`, "What none of this establishes" |
-| A change that acts only when oref's autosens reads resistant | runs a person whose autosens ratio almost never rises above 1.0, and whose ratio does not follow the simulated sensitivity drift | resistant on 0.43 per cent of cycles per subject (median, 40 adults under oref0 SMB) against 42.2 (10.7 to 70.2) for 54 Commons users; twelve subjects never read resistant | `sim_autosens.json`, `real_autosens.json`, `autosens_diagnostics.json` |
+| A change that acts only when oref's autosens reads resistant | runs a person whose autosens ratio almost never rises above 1.0, and whose ratio does not follow the simulated sensitivity drift | resistant on 0.43 per cent of cycles per subject (median, 40 adults under oref0 SMB, pre-fix) against 42.2 (10.7 to 70.2) for 54 Commons users; twelve subjects never read resistant | `sim_autosens.json`, `real_autosens.json`, `autosens_diagnostics.json` |
 | Calling an algorithm safe | bounds the severe event rate from exposure, and cannot see a rate below the bound | one per 2.6 subject-years from 2800 subject-days with no events | `timsim/validation/gate.py` |
-| Anything measured on untitrated settings | measures the settings as much as the algorithm | oref0 SMB on the physiological correction factor spends 3.66 per cent of time below 70 mg/dL against 1.40 at the titrated one; the Control-IQ stand-in moves from 2.29 to 1.91 | `docs/METHODS.md`, `examples/titration_reference.py` |
+| Anything measured on untitrated settings | measures the settings as much as the algorithm | pre-fix, oref0 SMB on the physiological correction factor spends 3.66 per cent of time below 70 mg/dL against 1.40 at the titrated one; the Control-IQ stand-in moves from 2.29 to 1.91 | `docs/METHODS.md`, `examples/titration_reference.py` |
 
 Two residuals sit inside the real spread and are recorded here so a reader does not carry them
 as caveats. Insulin delivered per kilogram is 0.657 U/kg/day under the built-in loop and 0.758
-under oref0 SMB against 0.527 (0.356 to 0.838) for the DCLP3 adults, inside the range on both
-(`insulin_requirement.json`). Rebound after a treated low, the share followed by a reading
-above 180 mg/dL within two hours, is 34 per cent per person (17 to 65 across 40 adults)
+under oref0 SMB (pre-fix) against 0.527 (0.356 to 0.838) for the DCLP3 adults, inside the range
+on both (`insulin_requirement.json`). Rebound after a treated low, the share followed by a
+reading above 180 mg/dL within two hours, is 34 per cent per person (17 to 65 across 40 adults)
 against the Commons users' 26 (10 to 49), also inside (`low_recovery.json`).
 
 ## Where the residuals come from, as far as is known
 
-The meal rise is placed. Per 10 entered grams on covered meals, the simulated adult rises 9.9
-to 11.5 mg/dL depending on the driver where 470 adult Loop participants rise 15.1 (10.1 to
-22.3 across people, `insulin_by_peak.json`). The controller, the grams denominator, the
-carbohydrate estimate bias and the insulin delivered by the peak were each excluded in turn,
-the last by driving the simulated person with the real insulin profile and finding the rise
-unchanged, -0.07 mg/dL per 10 g [-0.75, 0.50] (`insulin_profile_rise.json`). What remains is
-the published model's glucose appearance and disposal, which this package does not refit;
-`docs/PADOVA_AUDIT.md` sets out why. All thirteen pre-registered candidates for the gap between
-the bench and real cohorts have been refuted by measurement, the last of them, a delay in the
-liver's response to insulin, on 6 September 2026: at the clamp-fitted scale it moves time in
-range +0.27 points (-1.54 to 1.09) paired on the DCLP3 cohort and +2.00 (0.06 to 4.28) on the
-Commons, the wrong sign on both, with time above 180 mg/dL unmoved
-(`docs/measurements/liver_delay_cohort.json`, `docs/DESIGN_ALIGNMENT.md`).
+The meal rise is placed. Per 10 entered grams on covered meals, on one panel with titrated settings,
+the simulated adult rises 9.9 mg/dL under the trend loop, 12.5 under Boost and 11.3 under oref0 SMB
+(the last two pre-fix; `meal_yield_ranking.json`), where 470 adult Loop participants rise 15.1 (10.1
+to 22.3 across people, `insulin_by_peak.json`). The controller, the grams denominator, the
+carbohydrate estimate bias and the insulin delivered by the peak were each excluded in turn, the
+last by driving the simulated person with the real insulin profile and finding the rise unchanged,
+-0.07 mg/dL per 10 g [-0.75, 0.50] (`insulin_profile_rise.json`). What remains is the published
+model's glucose appearance and disposal, which this package does not refit; `docs/PADOVA_AUDIT.md`
+sets out why. All thirteen pre-registered candidates for the gap between the bench and real cohorts
+have been refuted by measurement, the last of them, a delay in the liver's response to insulin, on 6
+September 2026: at the clamp-fitted scale it moves time in range +0.27 points (-1.54 to 1.09) paired
+on the DCLP3 cohort and +2.00 (0.06 to 4.28) on the Commons (under oref0 SMB, pre-fix), the wrong
+sign on both, with time above 180 mg/dL unmoved (`docs/measurements/liver_delay_cohort.json`,
+`docs/DESIGN_ALIGNMENT.md`).
 
-The slow untreated recovery is the person's. Swapping the controller moves the recovery by 9
-minutes paired, so about 40 of the 40 to 50 minutes of excess belong to the simulated person's
-counterregulation, and the hepatic defence that was added to supply it produces nothing in a
-third of subjects at the shipped gain of 0.05. Raising the gain to 0.25 stops the fall-throughs
-and carries the median production to 1.03 mg/kg/min, outside the human band of 0.42 to 0.84,
-and on the outcome table moves time below 54 mg/dL by less than the variation between real
-groups, so the gain stays where the clamp put it (`hypo_defence_gain.json`,
-`docs/DESIGN_HYPOGLYCAEMIA.md`).
+The slow untreated recovery is the person's. Swapping the controller moves the recovery by 9 minutes
+paired (pre-fix), so about 40 of the 40 to 50 minutes of excess belong to the simulated person's
+counterregulation, and the hepatic defence that was added to supply it produces nothing in a third
+of subjects at the shipped gain of 0.05. Raising the gain to 0.25 stops the fall-throughs and
+carries the median production to 1.03 mg/kg/min, outside the human band of 0.42 to 0.84, and on the
+outcome table moves time below 54 mg/dL by less than the variation between real groups (two of its
+three pairings under oref0 SMB, pre-fix), so the gain stays where the clamp put it
+(`hypo_defence_gain.json`, `docs/DESIGN_HYPOGLYCAEMIA.md`).
 
 The optimism against real cohorts is not one number and has no single cause. Six candidate
 explanations were tested and none survived (`docs/BASELINE.md`); the range across references is

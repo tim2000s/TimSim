@@ -218,8 +218,9 @@ The difference covers zero, so the effect is reproduced (`docs/measurements/know
 6 December 2026). The simulated effect is the larger, as registered, by less than this design
 resolves: the real interval, about 18 points wide on twenty adult pump participants against
 about 9 for the simulated one, dominates, and only an excess of about ten points could be told
-from agreement. Four open-loop runs ended early on hyperglycaemia, which
-biases the simulated figure towards zero.
+from agreement. Six runs ended early. Four were open-loop runs that ended on hyperglycaemia,
+which biases the simulated figure towards zero, and the other two ended on hypoglycaemia, one in
+each arm.
 
 One qualification. The open-loop arm is a baseline of this package's own construction, a
 person who boluses for the meals they announce and does not correct by hand, rather than a real
@@ -375,46 +376,51 @@ with a bootstrap interval from 22.0 to 30.7. That spread is the quantity a dosin
 bets on, so the caveat stands until the figure survives the full population and a second
 seed.
 
-Hypoglycaemia rebound was the other reason and has narrowed. The share of lows followed by a
-reading above 180 mg/dL within two hours was 66.1 per cent on 7 August 2026 against a Commons
-23 to 28 and a DCLP3 41 to 46; on the current outcome table it reads 31 to 36 per cent across
-the three pairings (`docs/measurements/egp_defence_outcome.json`, shipped arm, 242 subjects),
-and per person on treated lows 34 per cent (17 to 65 across 40 adults) against the Commons
+Hypoglycaemia rebound was the other reason and has narrowed. The share of lows followed by a reading
+above 180 mg/dL within two hours was 66.1 per cent on 7 August 2026 against a Commons 23 to 28 and a
+DCLP3 41 to 46; on the current outcome table it reads 31 to 36 per cent across the three pairings,
+two of them under oref0 SMB and measured before the adapter fix of 9 October 2026
+(`docs/measurements/egp_defence_outcome.json`, shipped arm, 242 subjects; `docs/ISSUES.md`, issue
+54), and per person on treated lows 34 per cent (17 to 65 across 40 adults) against the Commons
 users' 26 (10 to 49), inside the real spread (`examples/low_recovery.py`).
 
-What has taken its place is the recovery from a low nobody eats for, measured on 5 September
-2026 with the person's treatment switched off. The Commons users recover to 100 mg/dL in 65
-minutes at the per-person median (41 to 119 across 43 users); the generated adults take 105
-under the built-in loop and 114 under oref0 SMB, and swapping the controller moves that by 9
-minutes paired, so about 40 minutes of it is the person's. Eight of 40 adults under oref0 SMB
-leave the range from below inside 28 days when nothing is eaten, against one when the person
-treats. Raising the hepatic defence gain from the shipped 0.05 to 0.25 stops those
-fall-throughs and moves the recovery by 6 minutes, and on the outcome table moves time below
-54 mg/dL by 0.14 to 0.31 points against a between-group variation of 0.34 to 0.56
-(`examples/hypoglycaemia_arms.py --arms shipped defence`), so it changes who completes a run
-rather than how much time completers spend low. The gain stays at 0.05, where the clamp put it.
-The shipped person hides the slow recovery by treating every low it notices, and an algorithm
-judged here on lows it lets happen is judged on a person who turns them more slowly than a real
-one and, under a fast-acting controller, sometimes not at all.
+What has taken its place is the recovery from a low nobody eats for, measured on 5 September 2026
+with the person's treatment switched off. The Commons users recover to 100 mg/dL in 65 minutes at
+the per-person median (41 to 119 across 43 users); the generated adults take 105 under the built-in
+loop and 114 under oref0 SMB, and swapping the controller moves that by 9 minutes paired, so about
+40 minutes of it is the person's. Eight of 40 adults under oref0 SMB leave the range from below
+inside 28 days when nothing is eaten, against one when the person treats. The oref0 SMB figures in
+this paragraph predate the adapter fix of 9 October 2026 (`docs/ISSUES.md`, issue 54) and have not
+been rerun. Raising the hepatic defence gain from the shipped 0.05 to 0.25 stops those fall-throughs
+and moves the recovery by 6 minutes, and on the outcome table moves time below 54 mg/dL by 0.14 to
+0.31 points against a between-group variation of 0.34 to 0.56 (`examples/hypoglycaemia_arms.py
+--arms shipped defence`; two of the three pairings under oref0 SMB, before the fix), so it changes
+who completes a run rather than how much time completers spend low. The gain stays at 0.05, where
+the clamp put it. The shipped person hides the slow recovery by treating every low it notices, and
+an algorithm judged here on lows it lets happen is judged on a person who turns them more slowly
+than a real one and, under a fast-acting controller, sometimes not at all.
 
-The meal rise is a third, and it is a bound rather than an open question. Per 10 entered grams
-on covered meals at a 240 minute window, the simulated adult rises 9.9 to 11.5 mg/dL depending
-on the driver, where 470 adult Loop participants rise 15.1 (10.1 to 22.3 across people,
-`docs/measurements/insulin_by_peak.json`), and time to peak is 70 to 95 minutes against 85. In
-the week to 5 September 2026 the controller, the grams denominator, the carbohydrate estimate
-bias and the insulin delivered by the peak were each excluded as the cause, the last by driving
-the simulated person with the real profile and finding the rise unchanged, -0.07 mg/dL per 10 g
-[-0.75, 0.50] against the simulated profile (`examples/insulin_profile_rise.py`; the trail is in
-`docs/DESIGN_ALIGNMENT.md`). What is left is the model's glucose appearance and disposal, which
-this package does not refit. An algorithm is therefore judged here on meals that rise about a
-third less per gram than a real adult's, and what that does to a ranking was measured
-(`examples/meal_yield_ranking.py`): raising the yield of the published model until the oref0 SMB
-rise reads 15.1 leaves the order of the three closed-loop drivers and the differences between
-them where they were, within 2 points of time in range at the estimate and 3.7 at the edge of
-the interval, and moves the open-loop arm, whose shortfall on time in range to each loop widens
-by 4.4 to 7.3 points and whose time below 70 mg/dL goes from third of four to first. A
-comparison among closed loops does not depend on the bound at the size a panel of twenty
-resolves; one that includes an open-loop arm does.
+The meal rise is a third, and it is a bound rather than an open question. Its figures under Boost
+and oref0 SMB were measured before the adapter fix of 9 October 2026 (`docs/ISSUES.md`, issue 54),
+which asks for a rerun before they are quoted. Per 10 entered grams on covered meals at a 240 minute
+window, on one panel with titrated settings, the simulated adult rises 9.9 mg/dL under the trend
+loop, 12.5 under Boost and 11.3 under oref0 SMB (`docs/measurements/meal_yield_ranking.json`), where
+470 adult Loop participants rise 15.1 (10.1 to 22.3 across people,
+`docs/measurements/insulin_by_peak.json`), and time to peak is 67.5 minutes under the trend loop,
+92.5 under Boost and 90.0 under oref0 SMB against 85. In the week to 5 September 2026 the
+controller, the grams denominator, the carbohydrate estimate bias and the insulin delivered by the
+peak were each excluded as the cause, the last by driving the simulated person with the real profile
+and finding the rise unchanged, -0.07 mg/dL per 10 g [-0.75, 0.50] against the simulated profile
+(`examples/insulin_profile_rise.py`; the trail is in `docs/DESIGN_ALIGNMENT.md`). What is left is
+the model's glucose appearance and disposal, which this package does not refit. An algorithm is
+therefore judged here on meals that rise about a third less per gram than a real adult's, and what
+that does to a ranking was measured (`examples/meal_yield_ranking.py`): raising the yield of the
+published model until the oref0 SMB rise reads 15.1 leaves the order of the three closed-loop
+drivers and the differences between them where they were, within 2 points of time in range at the
+estimate and 3.7 at the edge of the interval, and moves the open-loop arm, whose shortfall on time
+in range to each loop widens by 4.4 to 7.3 points and whose time below 70 mg/dL goes from third of
+four to first. A comparison among closed loops does not depend on the bound at the size a panel of
+twenty resolves; one that includes an open-loop arm does.
 
 What the seven levels do support: stress-testing an algorithm for pathological behaviour,
 ranking options where the difference exceeds the measured noise floor, and attributing an
